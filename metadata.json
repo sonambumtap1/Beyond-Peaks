@@ -1,0 +1,6 @@
+{
+  "name": "Beyond Peaks",
+  "description": "Discover Bhutan. Experience Beyond. Trusted Bhutan-based tour and travel agency in Samdrup Jongkhar crafting cultural tours, Himalayan treks, and custom eastern and western Bhutan journeys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

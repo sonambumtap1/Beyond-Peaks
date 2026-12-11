@@ -1,0 +1,924 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond Peaks — Discover Bhutan. Experience Beyond.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9dd0b4995d4d90b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#174B3A',
+        'mountain-blue': '#315D7A',
+        'warm-gold': '#D6A84F',
+        'soft-cream': '#F8F6F0',
+        'charcoal': '#252B2A',
+        'white': '#FFFFFF',
+        'primary': '#174B3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C7FCE4',
+        'on-primary-container': '#002116',
+        'secondary': '#315D7A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E5F2FF',
+        'on-secondary-container': '#001E2F',
+        'tertiary': '#D6A84F',
+        'on-tertiary': '#271900',
+        'tertiary-container': '#FFEFD7',
+        'on-tertiary-container': '#271900',
+        'surface': '#F8F6F0',
+        'surface-lowest': '#FFFFFF',
+        'surface-container': '#ECF2F0',
+        'surface-container-high': '#DEE4E2',
+        'on-surface': '#252B2A',
+        'on-surface-variant': '#424847',
+        'outline': '#727877',
+        'outline-variant': '#C2C8C6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1C4F3E',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Faustina"', 'sans-serif'],
+        'headline': ['"Faustina"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Faustina:wght@500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- A. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-surface-lowest border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 group" aria-label="Beyond Peaks Home">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="40" height="40" rx="8" fill="#174B3A"></rect>
+            <path d="M7 29L15.5 14L21.5 23.5L26 17L33 29H7Z" fill="#315D7A"></path>
+            <path d="M7 29L15.5 14L19.5 20.5L15 29H7Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+            <path d="M16 10.5L20 7.5L24 10.5L20 13.5L16 10.5Z" stroke="#D6A84F" stroke-width="1.6"></path>
+            <path d="M9 32H31" stroke="#D6A84F" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-primary leading-none" data-design-text-token="title-lg">Beyond Peaks</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Samdrup Jongkhar, Bhutan</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+          <a href="#top" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="#why-beyond-peaks" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About Us</a>
+          <a href="#packages" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Tour Packages</a>
+          <a href="#destinations" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Destinations</a>
+          <a href="#experiences" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Experiences</a>
+          <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact Us</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="hidden md:flex items-center gap-gutter-md shrink-0">
+          <a href="#login" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Login / Register</a>
+          <a href="#packages" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Book Your Trip</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-container transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant/60 bg-surface-lowest px-gutter-md py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile Navigation">
+          <a href="#top" class="py-2 font-label text-label-lg text-primary" data-design-text-token="label-lg">Home</a>
+          <a href="#why-beyond-peaks" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">About Us</a>
+          <a href="#packages" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Tour Packages</a>
+          <a href="#destinations" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Destinations</a>
+          <a href="#experiences" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Experiences</a>
+          <a href="#contact" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Contact Us</a>
+          <a href="#login" class="py-2 font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Login / Register</a>
+          <a href="#packages" class="mt-2 inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Book Your Trip</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- B. Hero Section + Tour Search Widget -->
+      <section class="relative bg-primary overflow-hidden">
+        <div class="relative min-h-[560px] flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5-CMIPfB1vOMCpY73rN2J8QFEwVyei1sMBubCBRVuhiOzukIkDgykAhIB4lDMBvbk8ju2DW_d8Km0bndoiOjx59NU999lWd8HRXIiRczKgLRSvC25TPG6j0DfobifXvwYvXJrgRtpjDhLI6EjAeZR9ZU_PF3_QgXfNFKhn8IhFM910btA_Nu-5rwW4C-CzKYMWj4j7fmNpMx1XuC7SRTlLAV5Htw5aYlX1cByfZp30AEZk2Tl3dIP9WdZYPf1LQ" alt="Himalayan peaks and forested valley with a traditional Bhutanese monastery at golden hour" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="62e5b4d3e2926f07===../../images/hero_bhutan_himalayas.jpg">
+          <div class="absolute inset-0 bg-charcoal/55"></div>
+
+          <div class="relative z-10 max-w-7xl mx-auto w-full px-gutter-md md:px-page-margin py-section">
+            <div class="max-w-2xl flex flex-col gap-gutter-md">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="self-start inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">explore</span>
+                <span data-design-text-token="label-sm">Discover Bhutan. Experience Beyond.</span>
+              </span>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-white text-balance">Discover Bhutan Beyond the Ordinary</h1>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-white/90 text-pretty max-w-prose">Explore the breathtaking landscapes, rich culture, and unforgettable experiences of the Kingdom of Bhutan with Beyond Peaks.</p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <a href="#packages" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Tour Packages</span>
+                </a>
+                <a href="#contact" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-white/70 bg-surface-lowest/95 text-on-surface font-label text-label-lg hover:bg-surface-lowest transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Plan Your Journey</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tour Search & Booking Widget -->
+        <div class="relative z-20 bg-surface pt-gutter-md pb-gutter-xl border-b border-outline-variant/40">
+          <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+            <form id="tour-search-form" class="bg-surface-lowest rounded-lg border border-outline-variant/60 shadow-md p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Destination</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">location_on</span>
+                  <select id="search-destination" class="w-full rounded border border-outline-variant bg-surface-lowest pl-10 pr-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="all">All Destinations</option>
+                    <option value="Samdrup Jongkhar">Samdrup Jongkhar</option>
+                    <option value="Eastern Bhutan">Eastern Bhutan</option>
+                    <option value="Thimphu &amp; Paro">Thimphu &amp; Paro</option>
+                    <option value="Bumthang">Bumthang</option>
+                    <option value="Punakha">Punakha</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Travel Date</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">calendar_today</span>
+                  <input type="date" value="2027-04-15" class="w-full rounded border border-outline-variant bg-surface-lowest pl-10 pr-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Number of Travelers</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">group</span>
+                  <select class="w-full rounded border border-outline-variant bg-surface-lowest pl-10 pr-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option>2 Travelers</option>
+                    <option>1 Solo Traveler</option>
+                    <option>3–4 Travelers</option>
+                    <option>5+ Group</option>
+                  </select>
+                </div>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Tour Type</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">hiking</span>
+                  <select id="search-type" class="w-full rounded border border-outline-variant bg-surface-lowest pl-10 pr-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="all">All Tour Types</option>
+                    <option value="Cultural">Cultural Tour</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Trekking">Himalayan Trekking</option>
+                    <option value="Heritage">Heritage &amp; Monasteries</option>
+                  </select>
+                </div>
+              </label>
+
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Search Tours</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Featured Tour Packages -->
+      <section id="packages" class="py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Featured Tour Packages</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Curated journeys starting from Samdrup Jongkhar across eastern and western Bhutan. Sample prices are displayed in Bhutanese Ngultrum (Nu.) and can be updated by the administrator.
+              </p>
+            </div>
+            <span class="font-label text-label-sm text-secondary inline-flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span>
+              Sample Pricing · Admin Editable
+            </span>
+          </div>
+
+          <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Package 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-dest="Samdrup Jongkhar" data-type="Cultural" class="h-full flex flex-col justify-between rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-surface-enter">
+              <div>
+                <div class="relative h-52 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCflWl3-USiWalWfZYuf0yX2uRP6D9RIlbi7aqDnSh9x0qGrN-nBcZ1h1Cy4xjUKqQjTCyBPYhB7ni3NvgvK3qm3lmJUeRxACrR1lmePty3NldTiv0fciuyxmYrVwziDN4r6HKsg7Sdiy5RO0dvh4Am1dK0R-wuQW6zrkGEzBOCii8w1ZUJNpT1INU40eTa11IhwDGNrwBqI0ruWjmoRRuaQGqCYM-EE1xaChQCvNMveaDcJHa760hKFDkz77ii" alt="Samdrup Jongkhar eastern Bhutan gateway gate and green hills" class="w-full h-full object-cover" data-stitch-original-src="8a3a4e50cc4a4a16===../../images/pkg_samdrup_jongkhar.jpg">
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Cultural Tour</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Samdrup Jongkhar</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3 Days / 2 Nights</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Samdrup Jongkhar Cultural Discovery</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Welcome to Bhutan&#39;s eastern gateway with monastery visits, local weaving workshops, and peaceful subtropical valleys.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Nu. 57,500</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Sample Price · Per Person</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#packages" class="px-3 py-2 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors" data-design-text-token="label-sm">View Details</a>
+                  <a href="#book" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-forest-green/90 transition-colors" data-design-text-token="label-sm">Book Now</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Package 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-dest="Eastern Bhutan" data-type="Adventure" class="h-full flex flex-col justify-between rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-surface-enter">
+              <div>
+                <div class="relative h-52 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN1TCbl-YQO1IoQtsS-WDBJfCK7nLv9ZuaOw_FVygwNP3S37u-veVeig_gc2Mb-eUrZgmh1sU-ZgxFdb7oJXgjvO8Vs8eRP_GjCQCb815F_Pc0P0wnxdHNyqq804McZoiSKuyBaaBUtlqDCiYfPf7Ps5QaglGfZq2iwK1IQLsrUE61E85AKr11yX4Np-uOqujDXrH8_w46ZTdVzzW16C6e-45vCfpgu9iHBbFZqMkyJ4R2CVNlrIHfUrfvgs0nyQ" alt="Mountain pass with prayer flags in Eastern Bhutan" class="w-full h-full object-cover" data-stitch-original-src="17a799893c068fd6===../../images/pkg_eastern_adventure.jpg">
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Adventure</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Trashigang &amp; Mongar</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5 Days / 4 Nights</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Eastern Bhutan Adventure</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Traverse dramatic mountain passes from Samdrup Jongkhar to Trashigang and Mongar, crossing cloud-draped pine ridges.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Nu. 98,500</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Sample Price · Per Person</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#packages" class="px-3 py-2 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors" data-design-text-token="label-sm">View Details</a>
+                  <a href="#book" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-forest-green/90 transition-colors" data-design-text-token="label-sm">Book Now</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Package 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-dest="Bumthang" data-type="Heritage" class="h-full flex flex-col justify-between rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-surface-enter">
+              <div>
+                <div class="relative h-52 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBU26ob9Sda619qHD1e677CuQ4Q6ZxC2LsZzaqN395lEK_z33msT5cWp7uO5QVH8NXBrMZKiswjnuNITQteVbXoBe9eWTUZ5Pp2eIReCAD1c0QlVID8-bezSNTpX-TTBO-u-ulXmO0WCEqzC9xvMvw5yKnn5Te_zLHk377P73Um3WL_xP0SoMAXq2Z4zpKXnG2d6f2hc4pC-1-Fmr2ObIbDeQJcdrQ8E9ku8JyGIRh2oL-aKiUIud2tRjRwGd8" alt="Traditional Bhutanese Dzong fortress courtyard" class="w-full h-full object-cover" data-stitch-original-src="e7786b0fcd1fa5ff===../../images/pkg_heritage_culture.jpg">
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Heritage &amp; Culture</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Bumthang &amp; Punakha</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">7 Days / 6 Nights</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Bhutan Heritage &amp; Culture Tour</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Journey through sacred dzongs, ancient temples in Bumthang, and living monastic traditions with local scholars.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Nu. 137,800</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Sample Price · Per Person</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#packages" class="px-3 py-2 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors" data-design-text-token="label-sm">View Details</a>
+                  <a href="#book" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-forest-green/90 transition-colors" data-design-text-token="label-sm">Book Now</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Package 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-dest="Eastern Bhutan" data-type="Trekking" class="h-full flex flex-col justify-between rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-surface-enter">
+              <div>
+                <div class="relative h-52 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvbG4EjZnYiYL5r5VMDtv7MAFKaZX-QW4ZIrrbEH4Wk90WCOjXnXASWGV9hlBeNpsmI4BSJSchDh3AmA4yr4e1hCNrOwLEMOU8LRTZfk_2zen-im6_zQtoCQk8gsbDplsS9I-zmxXLdFR5JW8miENt0g8474YMcDtEaI2ws-pE1L4quPEZnpfEzvv_57HH0ItSYwaeS0pVVf3T4gLK4WyXqoNkYZM98Kno53D8oy5LR1DnxS9H_wxqm5knaw" alt="High-altitude Himalayan trekking trail with snow peaks in Bhutan" class="w-full h-full object-cover" data-stitch-original-src="13141aa06ff80261===../../images/pkg_himalayan_trek.jpg">
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Himalayan Trekking</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Highland Trails</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">8 Days / 7 Nights</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Himalayan Nature &amp; Trekking Experience</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Guided alpine trekking across rhododendron ridges, yak-herder pastures, and panoramic Himalayan viewpoints.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Nu. 160,300</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Sample Price · Per Person</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#packages" class="px-3 py-2 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors" data-design-text-token="label-sm">View Details</a>
+                  <a href="#book" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-forest-green/90 transition-colors" data-design-text-token="label-sm">Book Now</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Package 5 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-dest="Thimphu &amp; Paro" data-type="Cultural" class="h-full flex flex-col justify-between rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-surface-enter">
+              <div>
+                <div class="relative h-52 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtCRN0SgLqkWMuU9n9w8_49z_JEDg-mya_m9vWg7FqM5KL_w49DEIfPP0OCYhAI-GbVnCVK2_BICb3ulywDXGZSUf5aJXOAEsNhmWzQafDq4dRgzvH6cdbfAcpeC8q49DCSqnW4vzq2WekKCcTu8L54qagtUmRF9iXNAKKJVijaoszSNw_L2zVgDalBpICXP6-pOL10OFFrcYgwiThM_Fbts-v_72595I5rpCUwRwz0svVsFjAAegb0w" alt="Paro Taktsang Tiger&#39;s Nest monastery on cliffside" class="w-full h-full object-cover" data-stitch-original-src="efa21d5c0b2e7e5b===../../images/pkg_thimphu_paro.jpg">
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Iconic Highlights</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Thimphu &amp; Paro</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">6 Days / 5 Nights</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Thimphu and Paro Highlights</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Hike to iconic Paro Taktsang, explore Thimphu&#39;s vibrant craft markets, and experience warm Bhutanese hospitality.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Nu. 118,500</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Sample Price · Per Person</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#packages" class="px-3 py-2 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors" data-design-text-token="label-sm">View Details</a>
+                  <a href="#book" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-forest-green/90 transition-colors" data-design-text-token="label-sm">Book Now</a>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Package 6 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-dest="Eastern Bhutan" data-type="Cultural" class="h-full flex flex-col justify-between rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-surface-enter">
+              <div>
+                <div class="relative h-52 overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbWogEHBQ11cBmMzyqvCe-c0CahLQUo16FtfAOA9YhjZ2FYPYQgdNY_nn2dOj4KRDUZ3L3Y_Oi8r6RkFz8auJ7ijVsHRGuH-xM2k6QjRJB1upB7GNpM5kPi4B3oVt8x9yGS4uMp8Rpy7U8c4vn3u0lFlfCsGfPv6NJ3q8-h-cK6efLvhAmxG52wn6dT5BVr8Ip3Lf7keSfvLoSv7kDMi7kG6pl8FWM-8d3ynABRN11Fgh3GovLzkNtXw" alt="Peaceful rural village in terraced green valley in Bhutan" class="w-full h-full object-cover" data-stitch-original-src="7963e9697723bfd9===../../images/pkg_hidden_gems.jpg">
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Hidden Gems</span>
+                </div>
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm text-on-surface-variant">
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Trashiyangtse &amp; East</span>
+                    <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4 Days / 3 Nights</span>
+                  </div>
+                  <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Eastern Bhutan Hidden Gems</h3>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Venture off the beaten path to remote artisan villages, Chorten Kora stupa, and untouched eastern valleys.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">Nu. 78,500</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Sample Price · Per Person</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <a href="#packages" class="px-3 py-2 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container transition-colors" data-design-text-token="label-sm">View Details</a>
+                  <a href="#book" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-forest-green/90 transition-colors" data-design-text-token="label-sm">Book Now</a>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Popular Destinations (8 Destinations) -->
+      <section id="destinations" class="py-section bg-surface-lowest border-y border-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Popular Destinations</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              From our home base in Samdrup Jongkhar to the sacred valleys of central and western Bhutan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- 1. Samdrup Jongkhar -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCflWl3-USiWalWfZYuf0yX2uRP6D9RIlbi7aqDnSh9x0qGrN-nBcZ1h1Cy4xjUKqQjTCyBPYhB7ni3NvgvK3qm3lmJUeRxACrR1lmePty3NldTiv0fciuyxmYrVwziDN4r6HKsg7Sdiy5RO0dvh4Am1dK0R-wuQW6zrkGEzBOCii8w1ZUJNpT1INU40eTa11IhwDGNrwBqI0ruWjmoRRuaQGqCYM-EE1xaChQCvNMveaDcJHa760hKFDkz77ii" alt="Samdrup Jongkhar" class="w-full h-40 object-cover" data-stitch-original-src="8a3a4e50cc4a4a16===../../images/pkg_samdrup_jongkhar.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Samdrup Jongkhar</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Southeastern gateway to Bhutan&#39;s unspoiled eastern circuit.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 2. Trashigang -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCanXWRQ4xrvzObRpf7D8wzFBkMGJW968Bx-gWTZ6-LDHF4TyxaRLXYNO_gi_J8LY5uXf89Kzp0VP3Jnlp3W3utFM2qz5YmwZpnyE_5D2AmObeWETJL57u9_EG9trMuEtMxfVDW0TZq4vaej6WCZsJPdKxwD0jM04qy4U6v-HXVYVB_Z7sEfmmQ-bmIxjq8Xbx3qi8S5qzt9DjqmNbuKguliFnXz1QgdmkA984f6EcK4PziO7oGSDk84g" alt="Trashigang Dzong" class="w-full h-40 object-cover" data-stitch-original-src="ac2bad2540c759fd===../../images/dest_trashigang.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Trashigang</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Jewel of the East, perched high above the Dangme Chhu river.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 3. Mongar -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrvcZM_O7LTyeI1d1dK5O0TO9ITbQGasFU-Syls8RvOSD0S7GOmQTqbXsovhhk4BQfDQSYkw7Zi8C1LL-FVMrKacXMcMauBx4WxzFI3ffk2CcvdwP6T5_VdwJwzakCPwWA_4RlI37IsH6bPlbGCD904GUHRzE3cMq7bqRxckARVQ5C7RftKktUGWkzoFcGYXQjr_B6jwJtnguWVRhxRhU1_VYR6CbkihQLiKZenVzqwco8DkQ" alt="Mongar forested mountains" class="w-full h-40 object-cover" data-stitch-original-src="e2bf12c81ebfa1ee===../../images/dest_mongar.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Mongar</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Rhododendron forests, misty passes, and tranquil hillside towns.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 4. Trashiyangtse -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBflhaiL7W9iZXiY4JH3QL-7Gf6YWIbLOJsHhrjFw0JF_w0UoFS62MHyqYcm4pGWZQz2ImnB_4oRiHk_gMLJJB_-RRJXFCNSDxpXVjMTCtwNFv9URJBCaZG-uvZTgRvcWrzwzwFY_M96ikaLPlguaKxXLT2qDjTFVHkIYeAWnKGQQDIAVyHzpd1RNw2vrVAJuT9rSWCmHe5UXbgYcMprK9Y-udyUZPdEu8nacQuvoq_9h-cIlNr55TcEEXAIQ" alt="Trashiyangtse Chorten Kora" class="w-full h-40 object-cover" data-stitch-original-src="94160451d479a28f===../../images/dest_trashiyangtse.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Trashiyangtse</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Home to Chorten Kora stupa and traditional woodcraft heritage.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 5. Bumthang -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBieflj70MmxlzEcfJP9PLNTt_pdTMXpddeMxJXgVLBLweuE_RuRh29FG6WD_4k77jqDOYoNI1gvPGwTbwMu4UUcxXyVBAANLd4lN7B1vgB8gsSA24nqVHbydavLVSrhd7NbJvGkarpQR8MT2PI-ut5naxdsubmWZYlxJMvtO7yvrNKzxx2F5zLfo27aI96KoUgIbVrttI9rVJR3RiUfie0dw26PsMI7QBrP8qsiCiu18R8DevdUQ" alt="Bumthang Valley" class="w-full h-40 object-cover" data-stitch-original-src="f87f534b99b1928b===../../images/dest_bumthang.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Bumthang</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Bhutan&#39;s spiritual heartland of ancient temples and buckwheat valleys.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 6. Thimphu -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBU26ob9Sda619qHD1e677CuQ4Q6ZxC2LsZzaqN395lEK_z33msT5cWp7uO5QVH8NXBrMZKiswjnuNITQteVbXoBe9eWTUZ5Pp2eIReCAD1c0QlVID8-bezSNTpX-TTBO-u-ulXmO0WCEqzC9xvMvw5yKnn5Te_zLHk377P73Um3WL_xP0SoMAXq2Z4zpKXnG2d6f2hc4pC-1-Fmr2ObIbDeQJcdrQ8E9ku8JyGIRh2oL-aKiUIud2tRjRwGd8" alt="Thimphu cultural architecture" class="w-full h-40 object-cover" data-stitch-original-src="e7786b0fcd1fa5ff===../../images/pkg_heritage_culture.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Thimphu</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">The kingdom&#39;s serene capital blending heritage and living culture.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 7. Paro -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtCRN0SgLqkWMuU9n9w8_49z_JEDg-mya_m9vWg7FqM5KL_w49DEIfPP0OCYhAI-GbVnCVK2_BICb3ulywDXGZSUf5aJXOAEsNhmWzQafDq4dRgzvH6cdbfAcpeC8q49DCSqnW4vzq2WekKCcTu8L54qagtUmRF9iXNAKKJVijaoszSNw_L2zVgDalBpICXP6-pOL10OFFrcYgwiThM_Fbts-v_72595I5rpCUwRwz0svVsFjAAegb0w" alt="Paro Taktsang monastery" class="w-full h-40 object-cover" data-stitch-original-src="efa21d5c0b2e7e5b===../../images/pkg_thimphu_paro.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Paro</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Iconic Tiger&#39;s Nest monastery and timeless pine-framed valleys.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- 8. Punakha -->
+            <a href="#packages" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full flex flex-col rounded-md bg-surface border border-outline-variant/60 overflow-hidden hover:shadow-md transition-shadow">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfEqE0p7Cq61uOq5u5vCzcvBECyv7MCXHzUEszrkm5IzRrerPnGHIE0z64090PNO88km-dCeeJGf-mXlB5aSqWS8qbhTbokHYPSXW1xWsvmlTjPdQcv_rIGud_qGwkmPCM4OVq8ephl9Tf5r_KK8zBNp8ssF3KDvyoT5IvuHiXbfgFfGh0p6tyWw0gqCKvywxiWLBY503NfAwNuQpAXn3fJWZepRAxKzqcaXIlaudQuH8vPnYG" alt="Punakha Dzong" class="w-full h-40 object-cover" data-stitch-original-src="b16cfcd5fe23621e===../../images/dest_punakha.jpg">
+              <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-xs">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Punakha</h3>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Subtropical valley where two sacred rivers embrace Punakha Dzong.</p>
+                </div>
+                <span class="font-label text-label-sm text-secondary inline-flex items-center gap-1 pt-2" data-design-text-token="label-sm">
+                  Explore Destination <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Why Travel With Beyond Peaks? -->
+      <section id="why-beyond-peaks" class="py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Why Travel With Beyond Peaks?</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Rooted in Samdrup Jongkhar, we craft journeys built on local knowledge, personal care, and genuine Bhutanese hospitality.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">landscape</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Local Bhutanese Travel Expertise</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Deep regional roots in Samdrup Jongkhar and firsthand route planning across all 20 districts of Bhutan.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Personalized Tour Packages</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Flexible itineraries tailored to your pace, interests, and preferred travel season—solo, family, or group.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Professional Tour Guides</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Certified, multilingual Bhutanese guides who bring monastic history, folklore, and mountain trails to life.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">temple_buddhist</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Authentic Cultural Experiences</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Respectful access to village homestays, local festivals, traditional cuisine, and living artisan communities.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Safe and Comfortable Travel</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Well-maintained mountain vehicles, experienced drivers, and vetted boutique hotels and lodges.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">support_agent</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Reliable Booking Assistance</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Seamless permit handling, transparent pricing in BTN and USD, and responsive support before and during your trip.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. Travel Experiences -->
+      <section id="experiences" class="py-section bg-surface-container border-y border-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Travel Experiences</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Choose the rhythm that speaks to you—from quiet monastery mornings to high-altitude Himalayan trails.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">diversity_3</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bhutanese Cultural Tours</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Living traditions, dzongs, and village life.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">hiking</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Himalayan Trekking</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Scenic alpine passes and guided mountain trails.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">forest</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nature and Wildlife</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Protected sanctuaries and rare Himalayan birdlife.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">temple_buddhist</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Monastery &amp; Heritage Visits</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cliffside hermitages and centuries-old temples.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">restaurant</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Local Food Experiences</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Farm-to-table ema datshi, red rice, and butter tea.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">celebration</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Festivals &amp; Celebrations</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Vibrant Tsechu mask dances and seasonal fairs.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">photo_camera</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Photography Tours</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Golden-hour vantage points and candid portraits.</p>
+            </div>
+            <div class="p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">kayaking</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Adventure Travel</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">River rafting, cycling, and off-road exploration.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. Customer Testimonials (Demo Content) -->
+      <section class="py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Traveler Stories</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Reflections from guests who explored Bhutan with Beyond Peaks.
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm self-start md:self-auto" data-design-text-token="label-sm">Sample Demo Reviews</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-1 text-tertiary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Starting our trip in Samdrup Jongkhar gave us a side of Bhutan few tourists ever see. Our guide Karma made every monastery visit deeply personal.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdsbroSdEu55ziVTNzXu3XM7Hctj2zgFWehbzVxgnKw3lC5jW_lnvzPoKjv9K9qpU7AeE6ToHvDukZnb8XRp_lZBrtBEGlDlGquUYyTeyi5iyt_pHRsusYPDnAYIY-dopmM2Z82KmXUsudB3t6vmOt5nrpKCnyjTjJF-tmMVeGIIFtN5QJPBfaHjZybSdClMJD7FgWa1W7Cy6uCHq3Im-cTjO3tQJCzpazUsBL96xbHio8Jtv8" alt="Elena Vance" class="w-11 h-11 rounded-full object-cover" data-stitch-original-src="0947c6b470a054dc===../../images/avatar_elena.jpg">
+                <div>
+                  <span class="block font-title text-title-md text-on-surface" data-design-text-token="title-md">Elena Vance</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Switzerland · Sample Review</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-1 text-tertiary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Every sunrise spot in Bumthang and Trashigang was timed to perfection. Beyond Peaks handled our permits and mountain drives effortlessly.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkOgS8je3beLXXVLEkTe5iK-egsQKsNpsMPS9kX8a1vsxldCqt2sXYpjrof8JwqCkgYTPD_-Q0kZzz2etjiMZ49SWi6OvFG5xmWX5I1xRFgZffgWQvIPOQxC0Q2k8lel2uQMzCR_sGh1-_60dF7KlO9xoh1BygyFX2Sn5zHhI6c3OwJVwFGQjggAlEv64WL97JP68PQ8o_yfJ3D6WXyj8u0eDy-7CzVeY9Drz_e9-zB5Cv_f8" alt="Kenji Takahashi" class="w-11 h-11 rounded-full object-cover" data-stitch-original-src="57d9dbd0f54c6d8b===../../images/avatar_kenji.jpg">
+                <div>
+                  <span class="block font-title text-title-md text-on-surface" data-design-text-token="title-md">Kenji Takahashi</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Japan · Sample Review</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-lowest border border-outline-variant/60 shadow-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-1 text-tertiary" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  &#34;Traveling with my parents was comfortable and stress-free. The team arranged warm boutique stays and authentic home-cooked Bhutanese meals.&#34;
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB15SXn4orSH8vpH8nTwENt7h3H0L9RYfhIB4y_i16-wQXFG6BgZBVbI2p9zHWWnIW1eYXzXWjVes60cxRXKS3DnuOgp8Z8s3xs1yMUrHj0DD5k5ocm1gxRUoHr5gvDzMzrgPvNy2xgH9FZ4gy82pIgy4rI8YTHG596_h1yGMwU48pPPMxzIUc3BO3JWL4KpkfGFnnaQlzwcW5zlMnYCFo2FUy2cdkhH-gSkMfamjaoAxCw54jK" alt="Priya Nair" class="w-11 h-11 rounded-full object-cover" data-stitch-original-src="2f0ffbfc69713e77===../../images/avatar_priya.jpg">
+                <div>
+                  <span class="block font-title text-title-md text-on-surface" data-design-text-token="title-md">Priya Nair</span>
+                  <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">India · Sample Review</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. Call-to-Action Section -->
+      <section id="book" class="py-section bg-primary text-on-primary">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin text-center flex flex-col items-center gap-gutter-md">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-white text-balance" data-design-text-token="headline-lg">Your Bhutan Adventure Starts Here</h2>
+          <p class="font-body text-body-lg text-white/90 max-w-prose text-pretty" data-design-text-token="body-lg">
+            Let us help you discover the beauty and culture of Bhutan.
+          </p>
+          <a href="#packages" class="mt-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-tertiary text-on-tertiary font-label text-label-lg shadow-sm hover:bg-warm-gold/90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Book Your Journey</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- I. Footer -->
+    <footer id="contact" class="bg-charcoal text-white pt-section pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-white/15">
+          <!-- Brand & Description -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="40" height="40" rx="8" fill="#174B3A"></rect>
+                <path d="M7 29L15.5 14L21.5 23.5L26 17L33 29H7Z" fill="#315D7A"></path>
+                <path d="M7 29L15.5 14L19.5 20.5L15 29H7Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+                <path d="M9 32H31" stroke="#D6A84F" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <div>
+                <span class="font-headline text-title-lg text-white block leading-none" data-design-text-token="title-lg">Beyond Peaks</span>
+                <span class="font-label text-label-sm text-warm-gold" data-design-text-token="label-sm">Discover Bhutan. Experience Beyond.</span>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-white/80" data-design-text-token="body-md">
+              Trusted Bhutan-based tour and travel agency in Samdrup Jongkhar, crafting authentic Himalayan journeys for international and domestic travelers.
+            </p>
+          </div>
+
+          <!-- Quick Navigation -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-white" data-design-text-token="title-md">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-white/80">
+              <li><a href="#top" class="hover:text-warm-gold transition-colors">Home</a></li>
+              <li><a href="#why-beyond-peaks" class="hover:text-warm-gold transition-colors">About Us</a></li>
+              <li><a href="#destinations" class="hover:text-warm-gold transition-colors">Destinations</a></li>
+              <li><a href="#experiences" class="hover:text-warm-gold transition-colors">Experiences</a></li>
+              <li><a href="#contact" class="hover:text-warm-gold transition-colors">Travel FAQ &amp; Policies</a></li>
+            </ul>
+          </div>
+
+          <!-- Tour Package Links -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-white" data-design-text-token="title-md">Tour Packages</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-white/80">
+              <li><a href="#packages" class="hover:text-warm-gold transition-colors">Samdrup Jongkhar Discovery</a></li>
+              <li><a href="#packages" class="hover:text-warm-gold transition-colors">Eastern Bhutan Adventure</a></li>
+              <li><a href="#packages" class="hover:text-warm-gold transition-colors">Bhutan Heritage &amp; Culture</a></li>
+              <li><a href="#packages" class="hover:text-warm-gold transition-colors">Himalayan Trekking</a></li>
+              <li><a href="#packages" class="hover:text-warm-gold transition-colors">Thimphu &amp; Paro Highlights</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-white" data-design-text-token="title-md">Contact Us</h3>
+            <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-white/80">
+              <li class="flex items-start gap-gutter-xs">
+                <span class="material-symbols-outlined text-warm-gold text-body-lg mt-0.5" aria-hidden="true">location_on</span>
+                <span>Samdrup Jongkhar, Kingdom of Bhutan</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-warm-gold text-body-lg" aria-hidden="true">mail</span>
+                <span>hello@beyondpeaks.bt (Placeholder)</span>
+              </li>
+              <li class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-warm-gold text-body-lg" aria-hidden="true">call</span>
+                <span class="tabular-nums">+975 7 251 000 (Placeholder)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-label text-label-sm text-white/70">
+          <span>© 2026 Beyond Peaks, Samdrup Jongkhar, Bhutan. All rights reserved.</span>
+          <div class="flex items-center gap-gutter-md">
+            <a href="#contact" class="hover:text-warm-gold transition-colors">Privacy Policy</a>
+            <a href="#contact" class="hover:text-warm-gold transition-colors">Terms &amp; Conditions</a>
+            <a href="#contact" class="hover:text-warm-gold transition-colors">Cancellation Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+
+      var searchForm = document.getElementById('tour-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var dest = document.getElementById('search-destination').value;
+          var type = document.getElementById('search-type').value;
+          var cards = document.querySelectorAll('#packages-grid article');
+          cards.forEach(function (card) {
+            var matchDest = dest === 'all' || card.getAttribute('data-dest') === dest;
+            var matchType = type === 'all' || card.getAttribute('data-type') === type;
+            card.style.display = (matchDest && matchType) ? 'flex' : 'none';
+          });
+          document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
