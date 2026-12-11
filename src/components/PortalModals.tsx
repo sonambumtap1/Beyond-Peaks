@@ -1,6 +1,13 @@
 import { useState, type FormEvent } from 'react';
-import { BTN_PER_USD, formatPrice } from '../data/travelData';
-import type { Booking, Currency, Inquiry, TourPackage, TravelerProfile } from '../types/travel';
+import { BTN_PER_USD, DEFAULT_MBOB_DETAILS, formatPrice } from '../data/travelData';
+import type {
+  Booking,
+  Currency,
+  Inquiry,
+  MbobDetails,
+  TourPackage,
+  TravelerProfile,
+} from '../types/travel';
 import { ModalShell } from './ModalShell';
 
 interface AccountModalProps {
@@ -185,6 +192,11 @@ export function AccountModal({
                     </span>
                     <span>·</span>
                     <span>{booking.accommodation}</span>
+                    <span>·</span>
+                    <span>
+                      {booking.paymentMethod ?? 'Cash'}
+                      {booking.mbobJournalNo ? ` (Jrnl: ${booking.mbobJournalNo})` : ''}
+                    </span>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/40">
                     <span className="font-title text-title-md text-primary tabular-nums">
@@ -433,9 +445,10 @@ interface AdminPricingModalProps {
   isOpen: boolean;
   packages: TourPackage[];
   pricesById: Record<string, number>;
+  mbobDetails: MbobDetails;
   currency: Currency;
   onCurrencyChange: (currency: Currency) => void;
-  onSavePrices: (nextPrices: Record<string, number>) => void;
+  onSavePrices: (nextPrices: Record<string, number>, nextMbob: MbobDetails) => void;
   onResetPrices: () => void;
   onClose: () => void;
 }
@@ -444,6 +457,7 @@ export function AdminPricingModal({
   isOpen,
   packages,
   pricesById,
+  mbobDetails,
   currency,
   onCurrencyChange,
   onSavePrices,
@@ -455,6 +469,9 @@ export function AdminPricingModal({
       packages.map((pkg) => [pkg.id, String(pricesById[pkg.id] ?? pkg.defaultPriceBtn)]),
     ),
   );
+  const [accountName, setAccountName] = useState(mbobDetails.accountName);
+  const [accountNumber, setAccountNumber] = useState(mbobDetails.accountNumber);
+  const [branch, setBranch] = useState(mbobDetails.branch);
   const [error, setError] = useState('');
 
   if (!isOpen) return null;
@@ -470,8 +487,16 @@ export function AdminPricingModal({
       }
       parsed[pkg.id] = Math.round(value);
     }
+    if (!accountName.trim() || !accountNumber.trim() || !branch.trim()) {
+      setError('Please fill in the Bank of Bhutan (mBOB) account name, number, and branch.');
+      return;
+    }
     setError('');
-    onSavePrices(parsed);
+    onSavePrices(parsed, {
+      accountName: accountName.trim(),
+      accountNumber: accountNumber.trim(),
+      branch: branch.trim(),
+    });
     onClose();
   };
 
@@ -565,6 +590,46 @@ export function AdminPricingModal({
           })}
         </div>
 
+        <div className="flex flex-col gap-3 pt-gutter-sm border-t border-outline-variant/40">
+          <div>
+            <h3 className="font-title text-title-md text-on-surface">
+              Bank of Bhutan (mBOB) Details
+            </h3>
+            <p className="font-label text-label-sm text-on-surface-variant">
+              Shown to travelers who choose mBOB at booking. Cash is also accepted.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-sm text-on-surface">Account Name</span>
+              <input
+                type="text"
+                value={accountName}
+                onChange={(e) => setAccountName(e.target.value)}
+                className="w-full rounded border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-label text-label-sm text-on-surface">Account Number</span>
+              <input
+                type="text"
+                value={accountNumber}
+                onChange={(e) => setAccountNumber(e.target.value)}
+                className="w-full rounded border border-outline-variant bg-surface px-3 py-2 text-body-md font-mono text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </label>
+            <label className="sm:col-span-2 flex flex-col gap-1">
+              <span className="font-label text-label-sm text-on-surface">Bank &amp; Branch</span>
+              <input
+                type="text"
+                value={branch}
+                onChange={(e) => setBranch(e.target.value)}
+                className="w-full rounded border border-outline-variant bg-surface px-3 py-2 text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+            </label>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
           <button
             type="button"
@@ -573,6 +638,9 @@ export function AdminPricingModal({
               setDrafts(
                 Object.fromEntries(packages.map((pkg) => [pkg.id, String(pkg.defaultPriceBtn)])),
               );
+              setAccountName(DEFAULT_MBOB_DETAILS.accountName);
+              setAccountNumber(DEFAULT_MBOB_DETAILS.accountNumber);
+              setBranch(DEFAULT_MBOB_DETAILS.branch);
               setError('');
             }}
             className="font-label text-label-sm text-secondary hover:text-primary hover:underline"

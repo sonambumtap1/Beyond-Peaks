@@ -107,6 +107,14 @@ export type VisitorTier = 'International' | 'Regional (India/BD/MV)' | 'Domestic
 
 export type AccommodationTier = 'Standard Boutique' | 'Heritage 4-Star' | 'Luxury Lodge';
 
+export type PaymentMethod = 'mBOB (Bank of Bhutan)' | 'Cash';
+
+export interface MbobDetails {
+  accountName: string;
+  accountNumber: string;
+  branch: string;
+}
+
 export interface Booking {
   id: string;
   reference: string;
@@ -120,6 +128,8 @@ export interface Booking {
   phone: string;
   visitorTier: VisitorTier;
   accommodation: AccommodationTier;
+  paymentMethod: PaymentMethod;
+  mbobJournalNo?: string;
   specialRequests: string;
   unitPriceBtn: number;
   totalPriceBtn: number;

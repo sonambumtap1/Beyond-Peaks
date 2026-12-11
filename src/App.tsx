@@ -8,6 +8,7 @@ import { PackageDetailModal } from './components/PackageDetailModal';
 import { AccountModal, AdminPricingModal } from './components/PortalModals';
 import { SafeImage } from './components/SafeImage';
 import {
+  DEFAULT_MBOB_DETAILS,
   DESTINATION_FILTER_OPTIONS,
   DESTINATIONS,
   EXPERIENCES,
@@ -27,6 +28,7 @@ import type {
   Destination,
   Experience,
   Inquiry,
+  MbobDetails,
   PolicyTab,
   SearchFilters,
   TourPackage,
@@ -36,6 +38,7 @@ import type {
 
 const STORAGE_KEYS = {
   prices: 'beyond-peaks:prices-btn',
+  mbob: 'beyond-peaks:mbob-details',
   currency: 'beyond-peaks:currency',
   bookings: 'beyond-peaks:bookings',
   inquiries: 'beyond-peaks:inquiries',
@@ -85,6 +88,10 @@ export default function App() {
     ...getDefaultPrices(),
     ...readStorage<Record<string, number>>(STORAGE_KEYS.prices, {}),
   }));
+  const [mbobDetails, setMbobDetails] = useState<MbobDetails>(() => ({
+    ...DEFAULT_MBOB_DETAILS,
+    ...readStorage<Partial<MbobDetails>>(STORAGE_KEYS.mbob, {}),
+  }));
   const [currency, setCurrency] = useState<Currency>(() =>
     readStorage<Currency>(STORAGE_KEYS.currency, 'BTN') === 'USD' ? 'USD' : 'BTN',
   );
@@ -128,6 +135,14 @@ export default function App() {
       // Ignore storage quota errors in restricted frames
     }
   }, [pricesById]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.mbob, JSON.stringify(mbobDetails));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [mbobDetails]);
 
   useEffect(() => {
     try {
@@ -945,6 +960,15 @@ export default function App() {
                   </span>
                   <span className="tabular-nums">+975 7 251 000 (Placeholder)</span>
                 </li>
+                <li className="flex items-start gap-gutter-xs">
+                  <span
+                    className="material-symbols-outlined text-warm-gold text-body-lg mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
+                    account_balance
+                  </span>
+                  <span>Payments: Bank of Bhutan (mBOB) &amp; Cash</span>
+                </li>
               </ul>
               <button
                 type="button"
@@ -1008,6 +1032,7 @@ export default function App() {
           isOpen={bookingContext.open}
           packages={TOUR_PACKAGES}
           pricesById={pricesById}
+          mbobDetails={mbobDetails}
           initialPackageId={bookingContext.packageId}
           initialDate={formFilters.travelDate}
           initialTravelers={selectedTravelersCount}
@@ -1117,15 +1142,18 @@ export default function App() {
           isOpen={adminPricingOpen}
           packages={TOUR_PACKAGES}
           pricesById={pricesById}
+          mbobDetails={mbobDetails}
           currency={currency}
           onCurrencyChange={setCurrency}
-          onSavePrices={(nextPrices) => {
+          onSavePrices={(nextPrices, nextMbob) => {
             setPricesById(nextPrices);
-            setToastMessage('Sample tour prices updated.');
+            setMbobDetails(nextMbob);
+            setToastMessage('Sample prices and mBOB details updated.');
           }}
           onResetPrices={() => {
             setPricesById(getDefaultPrices());
-            setToastMessage('Sample prices restored to defaults.');
+            setMbobDetails(DEFAULT_MBOB_DETAILS);
+            setToastMessage('Prices and mBOB details restored to defaults.');
           }}
           onClose={() => setAdminPricingOpen(false)}
         />

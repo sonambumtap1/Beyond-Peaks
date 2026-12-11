@@ -9,6 +9,8 @@ import type {
   AccommodationTier,
   Booking,
   Currency,
+  MbobDetails,
+  PaymentMethod,
   TourPackage,
   TravelerProfile,
   VisitorTier,
@@ -19,6 +21,7 @@ interface BookingModalProps {
   isOpen: boolean;
   packages: TourPackage[];
   pricesById: Record<string, number>;
+  mbobDetails: MbobDetails;
   initialPackageId: string;
   initialDate: string;
   initialTravelers: number;
@@ -41,10 +44,31 @@ const ACCOMMODATION_TIERS: AccommodationTier[] = [
   'Luxury Lodge',
 ];
 
+const PAYMENT_OPTIONS: {
+  value: PaymentMethod;
+  title: string;
+  description: string;
+  icon: string;
+}[] = [
+  {
+    value: 'mBOB (Bank of Bhutan)',
+    title: 'Bank of Bhutan (mBOB)',
+    description: 'Direct transfer via mBOB mobile banking app.',
+    icon: 'account_balance',
+  },
+  {
+    value: 'Cash',
+    title: 'Cash Payment',
+    description: 'Pay in cash (Nu.) at our office or on arrival.',
+    icon: 'payments',
+  },
+];
+
 export function BookingModal({
   isOpen,
   packages,
   pricesById,
+  mbobDetails,
   initialPackageId,
   initialDate,
   initialTravelers,
@@ -59,6 +83,8 @@ export function BookingModal({
   const [travelersCount, setTravelersCount] = useState(Math.max(1, initialTravelers || 2));
   const [visitorTier, setVisitorTier] = useState<VisitorTier>('International');
   const [accommodation, setAccommodation] = useState<AccommodationTier>('Standard Boutique');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('mBOB (Bank of Bhutan)');
+  const [mbobJournalNo, setMbobJournalNo] = useState('');
   const [fullName, setFullName] = useState(profile?.name ?? '');
   const [email, setEmail] = useState(profile?.email ?? '');
   const [phone, setPhone] = useState(profile?.phone ?? '');
@@ -101,6 +127,12 @@ export function BookingModal({
       return;
     }
 
+    const trimmedJournal = mbobJournalNo.trim();
+    if (paymentMethod === 'mBOB (Bank of Bhutan)' && trimmedJournal && !/^[A-Za-z0-9-]{4,40}$/.test(trimmedJournal)) {
+      setError('Enter a valid mBOB journal number (4–40 letters, numbers, or hyphens), or leave it blank for now.');
+      return;
+    }
+
     setError('');
     const newBooking: Booking = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -115,6 +147,9 @@ export function BookingModal({
       phone: trimmedPhone,
       visitorTier,
       accommodation,
+      paymentMethod,
+      mbobJournalNo:
+        paymentMethod === 'mBOB (Bank of Bhutan)' && trimmedJournal ? trimmedJournal : undefined,
       specialRequests: specialRequests.trim(),
       unitPriceBtn,
       totalPriceBtn: grandTotalBtn,
@@ -134,7 +169,7 @@ export function BookingModal({
       subtitle={
         confirmed
           ? 'Your sample itinerary request has been saved in this browser.'
-          : 'Reserve your preferred dates with our Samdrup Jongkhar travel desk. No upfront card payment required.'
+          : 'Reserve your preferred dates with our Samdrup Jongkhar travel desk. Pay only via Bank of Bhutan (mBOB) or Cash.'
       }
       maxWidthClass="max-w-2xl"
     >
@@ -153,7 +188,10 @@ export function BookingModal({
               {confirmed.packageTitle}
             </h3>
             <p className="font-body text-body-md text-on-surface-variant">
-              Thank you, {confirmed.fullName}. Our coordinator in Samdrup Jongkhar prepares visa/permit guidance and hotel availability before any payment is requested.
+              Thank you, {confirmed.fullName}. Our coordinator in Samdrup Jongkhar will confirm availability and coordinate{' '}
+              {confirmed.paymentMethod === 'mBOB (Bank of Bhutan)'
+                ? 'your Bank of Bhutan (mBOB) transfer verification.'
+                : 'cash payment upon arrival.'}
             </p>
           </div>
 
@@ -177,6 +215,17 @@ export function BookingModal({
               </dd>
             </div>
             <div>
+              <dt className="font-label text-label-sm text-on-surface-variant">Payment Method</dt>
+              <dd className="font-title text-body-md font-semibold text-on-surface mt-0.5">
+                {confirmed.paymentMethod}
+                {confirmed.mbobJournalNo && (
+                  <span className="block font-mono text-mono-sm text-secondary font-normal tabular-nums">
+                    Journal No.: {confirmed.mbobJournalNo}
+                  </span>
+                )}
+              </dd>
+            </div>
+            <div className="sm:col-span-2">
               <dt className="font-label text-label-sm text-on-surface-variant">Estimated Sample Total</dt>
               <dd className="font-title text-body-md font-semibold text-primary tabular-nums mt-0.5">
                 {formatPrice(confirmed.totalPriceBtn, currency)}{' '}
@@ -359,6 +408,95 @@ export function BookingModal({
               />
             </label>
           </div>
+
+          {/* Payment method: Bank of Bhutan (mBOB) or Cash only */}
+          <fieldset className="pt-gutter-md border-t border-outline-variant/40 flex flex-col gap-gutter-sm">
+            <legend className="font-label text-label-sm text-on-surface mb-1">
+              Payment Method (mBOB or Cash Only)
+            </legend>
+            <div
+              role="radiogroup"
+              aria-label="Payment method"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"
+            >
+              {PAYMENT_OPTIONS.map((option) => {
+                const selected = paymentMethod === option.value;
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setPaymentMethod(option.value)}
+                    className={`text-left p-gutter-md rounded-md border flex items-start gap-3 transition-colors duration-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      selected
+                        ? 'border-primary bg-primary-container/35'
+                        : 'border-outline-variant bg-surface-lowest hover:bg-surface'
+                    }`}
+                  >
+                    <span
+                      className={`material-symbols-outlined text-title-lg mt-0.5 shrink-0 ${
+                        selected ? 'text-primary' : 'text-on-surface-variant'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {option.icon}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-title text-body-md font-semibold text-on-surface">
+                        {option.title}
+                      </span>
+                      <span className="block font-label text-label-sm text-on-surface-variant mt-0.5">
+                        {option.description}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {paymentMethod === 'mBOB (Bank of Bhutan)' ? (
+              <div className="rounded-md bg-surface-container p-gutter-md flex flex-col gap-3 mt-1">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-body-md">
+                  <div>
+                    <dt className="font-label text-label-sm text-on-surface-variant">Account Name</dt>
+                    <dd className="font-title text-body-md font-semibold text-on-surface">
+                      {mbobDetails.accountName}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-label text-label-sm text-on-surface-variant">
+                      mBOB Account Number
+                    </dt>
+                    <dd className="font-mono text-body-md font-medium text-primary tabular-nums">
+                      {mbobDetails.accountNumber}
+                    </dd>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <dt className="font-label text-label-sm text-on-surface-variant">Bank &amp; Branch</dt>
+                    <dd className="font-body text-body-md text-on-surface">{mbobDetails.branch}</dd>
+                  </div>
+                </dl>
+                <label className="flex flex-col gap-1">
+                  <span className="font-label text-label-sm text-on-surface">
+                    mBOB Journal / Reference Number (Optional)
+                  </span>
+                  <input
+                    type="text"
+                    value={mbobJournalNo}
+                    onChange={(e) => setMbobJournalNo(e.target.value)}
+                    placeholder="Leave blank if paying after confirmation"
+                    maxLength={40}
+                    className="w-full rounded border border-outline-variant bg-surface-lowest px-3.5 py-2 text-body-md font-mono text-on-surface placeholder:font-body placeholder:text-outline focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                  />
+                </label>
+              </div>
+            ) : (
+              <p className="rounded-md bg-surface-container px-gutter-md py-3 font-body text-body-md text-on-surface-variant mt-1">
+                Pay directly in cash (Bhutanese Ngultrum, Nu.) at our Samdrup Jongkhar desk or to your Beyond Peaks guide upon arrival.
+              </p>
+            )}
+          </fieldset>
 
           {/* Sample estimate breakdown */}
           <div className="rounded-md bg-surface p-gutter-md border border-outline-variant/50 flex flex-col gap-2">

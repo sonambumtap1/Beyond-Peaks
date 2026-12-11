@@ -3,6 +3,7 @@ import type {
   Currency,
   Destination,
   Experience,
+  MbobDetails,
   PolicyTab,
   Testimonial,
   TourPackage,
@@ -994,6 +995,12 @@ export const ACCOMMODATION_SUPPLEMENTS_BTN: Record<AccommodationTier, { perNight
   'Luxury Lodge': { perNight: 21000, note: 'Premier valley retreats & signature dining' },
 };
 
+export const DEFAULT_MBOB_DETAILS: MbobDetails = {
+  accountName: 'Beyond Peaks Tour & Travel (Placeholder)',
+  accountNumber: 'Set in Admin Pricing',
+  branch: 'Samdrup Jongkhar Branch, Bank of Bhutan',
+};
+
 export const POLICY_CONTENT: Record<
   PolicyTab,
   { label: string; title: string; updated: string; sections: { heading: string; body: string }[] }
@@ -1014,6 +1021,10 @@ export const POLICY_CONTENT: Record<
       {
         heading: 'Can sample tour prices and itineraries be customized?',
         body: 'Every itinerary displayed on our homepage is a customizable starting blueprint with sample Ngultrum (Nu.) pricing. We regularly adjust trip length, pacing for seniors or families, festival timings, hotel tiers, and east-to-west routing.',
+      },
+      {
+        heading: 'What payment methods do you accept?',
+        body: 'We accept Bank of Bhutan (mBOB) transfers and Cash only (Bhutanese Ngultrum, Nu.). Online card payments are not used. After confirming your trip dates and availability, you can transfer via mBOB and share your journal number, or pay in cash directly upon arrival at our Samdrup Jongkhar office.',
       },
       {
         heading: 'When is the best time to visit Eastern & Western Bhutan?',
@@ -1050,8 +1061,8 @@ export const POLICY_CONTENT: Record<
         body: 'Prices displayed in Bhutanese Ngultrum (Nu.)—and optional USD approximations calculated at Nu. 84 per USD—serve as sample per-person guidance based on twin sharing. Final written quotations confirm seasonal hotel availability, domestic flights, and government fees.',
       },
       {
-        heading: 'Booking Confirmation',
-        body: 'Submitting a reservation request records your preferred package and dates as Pending Confirmation. A Beyond Peaks travel coordinator confirms availability, issues an itemized invoice, and initiates visa/permit clearance upon receipt of deposit.',
+        heading: 'Booking Confirmation & Payment',
+        body: 'Submitting a reservation request records your preferred package, dates, and payment choice (Bank of Bhutan mBOB transfer or Cash) as Pending Confirmation. Online card payments are not used; a Beyond Peaks coordinator verifies availability and confirms final settlement via mBOB or in-person cash before initiating permits.',
       },
       {
         heading: 'Mountain Weather & Route Flexibility',
