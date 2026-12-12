@@ -10,7 +10,8 @@ interface InquiryModalProps {
   initialDate: string;
   initialTravelers: number;
   profile: TravelerProfile | null;
-  onSubmitInquiry: (inquiry: Inquiry) => void;
+  contactEmail: string;
+  onSubmitInquiry: (inquiry: Inquiry) => Promise<boolean> | boolean | void;
   onClose: () => void;
 }
 
@@ -21,6 +22,7 @@ export function InquiryModal({
   initialDate,
   initialTravelers,
   profile,
+  contactEmail,
   onSubmitInquiry,
   onClose,
 }: InquiryModalProps) {
@@ -38,7 +40,9 @@ export function InquiryModal({
   const [phone, setPhone] = useState(profile?.phone ?? '');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<Inquiry | null>(null);
+  const [syncedToSheet, setSyncedToSheet] = useState(false);
 
   if (!isOpen) return null;
 
@@ -50,8 +54,9 @@ export function InquiryModal({
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
     if (fullName.trim().length < 2) {
       setError('Please enter your full name.');
       return;
@@ -78,10 +83,17 @@ export function InquiryModal({
       destinations: selectedDestinations,
       experiences: selectedExperiences,
       notes: notes.trim(),
+      status: 'New',
       createdAt: new Date().toISOString(),
     };
-    onSubmitInquiry(inquiry);
-    setSubmitted(inquiry);
+    setSubmitting(true);
+    try {
+      const synced = await onSubmitInquiry(inquiry);
+      setSyncedToSheet(Boolean(synced));
+      setSubmitted({ ...inquiry, syncedToSheet: Boolean(synced) });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -115,7 +127,9 @@ export function InquiryModal({
               <span className="tabular-nums">{submitted.preferredDate}</span>.
             </p>
             <p className="font-label text-label-sm text-on-surface-variant">
-              Saved locally in this preview. Placeholder agency email: hello@travelbeyondpeaks.bt
+              {syncedToSheet
+                ? `Sent directly to Travel Beyond Peaks (${contactEmail}).`
+                : `Saved locally in this browser. Agency email: ${contactEmail}`}
             </p>
           </div>
           <div className="flex justify-end">
@@ -281,9 +295,10 @@ export function InquiryModal({
             </button>
             <button
               type="submit"
-              className="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 transition-colors"
+              disabled={submitting}
+              className="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 disabled:opacity-60 transition-colors"
             >
-              Send Custom Inquiry
+              {submitting ? 'Sending...' : 'Send Custom Inquiry'}
             </button>
           </div>
         </form>

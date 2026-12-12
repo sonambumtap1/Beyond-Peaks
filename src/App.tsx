@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { AdminPanel } from './components/AdminPanel';
 import { BookingModal } from './components/BookingModal';
 import { BrandLogo } from './components/BrandLogo';
 import { DestinationModal, ExperienceModal, PolicyModal } from './components/ExploreModals';
 import { InquiryModal } from './components/InquiryModal';
 import { Navbar } from './components/Navbar';
 import { PackageDetailModal } from './components/PackageDetailModal';
-import { AccountModal, AdminPricingModal } from './components/PortalModals';
+import { AccountModal } from './components/PortalModals';
 import { SafeImage } from './components/SafeImage';
 import {
   DEFAULT_MBOB_DETAILS,
@@ -21,7 +22,22 @@ import {
   TRAVELERS_OPTIONS,
   WHY_REASONS,
 } from './data/travelData';
+import {
+  fetchPublicConfigFromScript,
+  submitBookingViaScript,
+  submitInquiryViaScript,
+} from './lib/appsScriptClient';
+import { googleSignIn, googleSignOut, initAuth } from './lib/googleAuth';
+import {
+  DEFAULT_APPS_SCRIPT_URL,
+  DEFAULT_CONTACT_EMAIL,
+  DEFAULT_CONTACT_PHONE,
+  DEFAULT_GOOGLE_SHEET_ID,
+  extractSpreadsheetId,
+  isValidAppsScriptUrl,
+} from './lib/sheetSchema';
 import type {
+  AgencySettings,
   BadgeTone,
   Booking,
   Currency,
@@ -31,6 +47,7 @@ import type {
   MbobDetails,
   PolicyTab,
   SearchFilters,
+  SheetConnectionConfig,
   TourPackage,
   TravelerProfile,
   TravelersOption,
@@ -38,13 +55,22 @@ import type {
 
 const STORAGE_KEYS = {
   prices: 'beyond-peaks:prices-btn',
+  hiddenPackages: 'beyond-peaks:hidden-packages',
   mbob: 'beyond-peaks:mbob-details',
+  contact: 'beyond-peaks:contact-details',
   currency: 'beyond-peaks:currency',
   bookings: 'beyond-peaks:bookings',
   inquiries: 'beyond-peaks:inquiries',
   saved: 'beyond-peaks:saved-packages',
   profile: 'beyond-peaks:profile',
+  sheetConfig: 'beyond-peaks:sheet-config',
 } as const;
+
+const ENV_SHEET_ID =
+  extractSpreadsheetId(import.meta.env.VITE_GOOGLE_SHEET_ID ?? '') || DEFAULT_GOOGLE_SHEET_ID;
+const ENV_SCRIPT_URL = isValidAppsScriptUrl(import.meta.env.VITE_GOOGLE_SCRIPT_URL ?? '')
+  ? (import.meta.env.VITE_GOOGLE_SCRIPT_URL ?? '').trim()
+  : DEFAULT_APPS_SCRIPT_URL;
 
 const BADGE_TONE_CLASSES: Record<BadgeTone, string> = {
   tertiary: 'bg-tertiary-container text-on-tertiary-container',
@@ -88,9 +114,17 @@ export default function App() {
     ...getDefaultPrices(),
     ...readStorage<Record<string, number>>(STORAGE_KEYS.prices, {}),
   }));
+  const [hiddenPackageIds, setHiddenPackageIds] = useState<string[]>(() =>
+    readStorage<string[]>(STORAGE_KEYS.hiddenPackages, []),
+  );
   const [mbobDetails, setMbobDetails] = useState<MbobDetails>(() => ({
     ...DEFAULT_MBOB_DETAILS,
     ...readStorage<Partial<MbobDetails>>(STORAGE_KEYS.mbob, {}),
+  }));
+  const [contactDetails, setContactDetails] = useState<{ email: string; phone: string }>(() => ({
+    email: DEFAULT_CONTACT_EMAIL,
+    phone: DEFAULT_CONTACT_PHONE,
+    ...readStorage<Partial<{ email: string; phone: string }>>(STORAGE_KEYS.contact, {}),
   }));
   const [currency, setCurrency] = useState<Currency>(() =>
     readStorage<Currency>(STORAGE_KEYS.currency, 'BTN') === 'USD' ? 'USD' : 'BTN',
@@ -107,6 +141,22 @@ export default function App() {
   const [profile, setProfile] = useState<TravelerProfile | null>(() =>
     readStorage<TravelerProfile | null>(STORAGE_KEYS.profile, null),
   );
+  const [sheetConfig, setSheetConfig] = useState<SheetConnectionConfig>(() => {
+    const saved = readStorage<Partial<SheetConnectionConfig>>(STORAGE_KEYS.sheetConfig, {});
+    return {
+      spreadsheetId: extractSpreadsheetId(saved.spreadsheetId ?? '') || ENV_SHEET_ID,
+      spreadsheetTitle: saved.spreadsheetTitle ?? '',
+      scriptUrl: isValidAppsScriptUrl(saved.scriptUrl ?? '')
+        ? (saved.scriptUrl ?? '').trim()
+        : ENV_SCRIPT_URL,
+      lastSyncedAt: saved.lastSyncedAt ?? null,
+    };
+  });
+
+  // In-memory-only credentials (never written to localStorage or sessionStorage)
+  const [googleUserEmail, setGoogleUserEmail] = useState<string | null>(null);
+  const [googleAccessToken, setGoogleAccessToken] = useState<string | null>(null);
+  const [scriptAdminSecret, setScriptAdminSecret] = useState<string | null>(null);
 
   // Active modals
   const [detailTour, setDetailTour] = useState<TourPackage | null>(null);
@@ -123,10 +173,20 @@ export default function App() {
   const [activeExperience, setActiveExperience] = useState<Experience | null>(null);
   const [activePolicy, setActivePolicy] = useState<PolicyTab | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
-  const [adminPricingOpen, setAdminPricingOpen] = useState(false);
+  const [adminPanelOpen, setAdminPanelOpen] = useState(false);
 
   const [activeSection, setActiveSection] = useState('top');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const agencySettings: AgencySettings = useMemo(
+    () => ({
+      mbob: mbobDetails,
+      currency,
+      contactEmail: contactDetails.email,
+      contactPhone: contactDetails.phone,
+    }),
+    [mbobDetails, currency, contactDetails],
+  );
 
   useEffect(() => {
     try {
@@ -189,6 +249,82 @@ export default function App() {
   }, [profile]);
 
   useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.hiddenPackages, JSON.stringify(hiddenPackageIds));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [hiddenPackageIds]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.contact, JSON.stringify(contactDetails));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [contactDetails]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.sheetConfig, JSON.stringify(sheetConfig));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [sheetConfig]);
+
+  useEffect(() => {
+    return initAuth(
+      (user, token) => {
+        setGoogleUserEmail(user.email);
+        setGoogleAccessToken(token);
+      },
+      (user) => {
+        setGoogleUserEmail(user?.email ?? null);
+        setGoogleAccessToken(null);
+      },
+    );
+  }, []);
+
+  useEffect(() => {
+    if (!isValidAppsScriptUrl(sheetConfig.scriptUrl)) return;
+    let cancelled = false;
+    void fetchPublicConfigFromScript(
+      sheetConfig.scriptUrl,
+      TOUR_PACKAGES,
+      getDefaultPrices(),
+      [],
+      {
+        mbob: DEFAULT_MBOB_DETAILS,
+        currency: 'BTN',
+        contactEmail: DEFAULT_CONTACT_EMAIL,
+        contactPhone: DEFAULT_CONTACT_PHONE,
+      },
+    )
+      .then((remote) => {
+        if (cancelled) return;
+        setPricesById(remote.pricesById);
+        setHiddenPackageIds(remote.hiddenPackageIds);
+        setMbobDetails(remote.settings.mbob);
+        setCurrency(remote.settings.currency);
+        setContactDetails({
+          email: remote.settings.contactEmail,
+          phone: remote.settings.contactPhone,
+        });
+        if (remote.title) {
+          setSheetConfig((prev) =>
+            prev.spreadsheetTitle === remote.title ? prev : { ...prev, spreadsheetTitle: remote.title },
+          );
+        }
+      })
+      .catch(() => {
+        // Keep local defaults silently if the Apps Script endpoint is offline
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [sheetConfig.scriptUrl]);
+
+  useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 3200);
     return () => window.clearTimeout(timer);
@@ -214,8 +350,13 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const visiblePackages = useMemo(
+    () => TOUR_PACKAGES.filter((pkg) => !hiddenPackageIds.includes(pkg.id)),
+    [hiddenPackageIds],
+  );
+
   const filteredPackages = useMemo(() => {
-    return TOUR_PACKAGES.filter((pkg) => {
+    return visiblePackages.filter((pkg) => {
       const matchesDestination =
         appliedFilters.destination === 'all' ||
         pkg.destinations.includes(appliedFilters.destination);
@@ -223,7 +364,7 @@ export default function App() {
         appliedFilters.tourType === 'all' || pkg.category === appliedFilters.tourType;
       return matchesDestination && matchesType;
     });
-  }, [appliedFilters]);
+  }, [visiblePackages, appliedFilters]);
 
   const hasActiveFilters =
     appliedFilters.destination !== 'all' || appliedFilters.tourType !== 'all';
@@ -285,7 +426,49 @@ export default function App() {
     });
   };
 
-  const footerPackages = TOUR_PACKAGES.slice(0, 5);
+  const handleGoogleAdminSignIn = async () => {
+    const result = await googleSignIn();
+    setGoogleUserEmail(result.user.email);
+    setGoogleAccessToken(result.accessToken);
+  };
+
+  const handleGoogleAdminSignOut = async () => {
+    await googleSignOut();
+    setGoogleUserEmail(null);
+    setGoogleAccessToken(null);
+  };
+
+  const handleCreateBooking = async (booking: Booking): Promise<boolean> => {
+    let synced = false;
+    if (isValidAppsScriptUrl(sheetConfig.scriptUrl)) {
+      try {
+        await submitBookingViaScript(sheetConfig.scriptUrl, booking);
+        synced = true;
+        setSheetConfig((prev) => ({ ...prev, lastSyncedAt: new Date().toISOString() }));
+      } catch {
+        synced = false;
+      }
+    }
+    setBookings((prev) => [{ ...booking, syncedToSheet: synced }, ...prev]);
+    return synced;
+  };
+
+  const handleCreateInquiry = async (inquiry: Inquiry): Promise<boolean> => {
+    let synced = false;
+    if (isValidAppsScriptUrl(sheetConfig.scriptUrl)) {
+      try {
+        await submitInquiryViaScript(sheetConfig.scriptUrl, inquiry);
+        synced = true;
+        setSheetConfig((prev) => ({ ...prev, lastSyncedAt: new Date().toISOString() }));
+      } catch {
+        synced = false;
+      }
+    }
+    setInquiries((prev) => [{ ...inquiry, syncedToSheet: synced }, ...prev]);
+    return synced;
+  };
+
+  const footerPackages = (visiblePackages.length > 0 ? visiblePackages : TOUR_PACKAGES).slice(0, 5);
   const selectedTravelersCount = getTravelersCount(formFilters.travelers);
 
   return (
@@ -487,13 +670,13 @@ export default function App() {
               </div>
               <button
                 type="button"
-                onClick={() => setAdminPricingOpen(true)}
+                onClick={() => setAdminPanelOpen(true)}
                 className="self-start md:self-auto font-label text-label-sm text-secondary hover:text-primary inline-flex items-center gap-gutter-xs transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
               >
                 <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  info
+                  admin_panel_settings
                 </span>
-                <span>Sample Pricing · Admin Editable</span>
+                <span>Sample Pricing · Admin Panel</span>
               </button>
             </div>
 
@@ -949,7 +1132,7 @@ export default function App() {
                   >
                     mail
                   </span>
-                  <span>hello@travelbeyondpeaks.bt (Placeholder)</span>
+                  <span>{contactDetails.email}</span>
                 </li>
                 <li className="flex items-center gap-gutter-xs">
                   <span
@@ -958,7 +1141,7 @@ export default function App() {
                   >
                     call
                   </span>
-                  <span className="tabular-nums">+975 7 251 000 (Placeholder)</span>
+                  <span className="tabular-nums">{contactDetails.phone}</span>
                 </li>
                 <li className="flex items-start gap-gutter-xs">
                   <span
@@ -1007,6 +1190,13 @@ export default function App() {
               >
                 Cancellation Policy
               </button>
+              <button
+                type="button"
+                onClick={() => setAdminPanelOpen(true)}
+                className="hover:text-warm-gold transition-colors"
+              >
+                Admin Panel
+              </button>
             </div>
           </div>
         </div>
@@ -1030,7 +1220,7 @@ export default function App() {
         <BookingModal
           key={`${bookingContext.packageId}-${formFilters.travelDate}-${selectedTravelersCount}`}
           isOpen={bookingContext.open}
-          packages={TOUR_PACKAGES}
+          packages={visiblePackages.length > 0 ? visiblePackages : TOUR_PACKAGES}
           pricesById={pricesById}
           mbobDetails={mbobDetails}
           initialPackageId={bookingContext.packageId}
@@ -1038,9 +1228,7 @@ export default function App() {
           initialTravelers={selectedTravelersCount}
           currency={currency}
           profile={profile}
-          onSubmitBooking={(booking) => {
-            setBookings((prev) => [booking, ...prev]);
-          }}
+          onSubmitBooking={handleCreateBooking}
           onViewMyTrips={() => {
             setBookingContext((prev) => ({ ...prev, open: false }));
             setAccountOpen(true);
@@ -1058,9 +1246,8 @@ export default function App() {
           initialDate={formFilters.travelDate}
           initialTravelers={selectedTravelersCount}
           profile={profile}
-          onSubmitInquiry={(inquiry) => {
-            setInquiries((prev) => [inquiry, ...prev]);
-          }}
+          contactEmail={contactDetails.email}
+          onSubmitInquiry={handleCreateInquiry}
           onClose={() => setInquiryContext({ open: false })}
         />
       )}
@@ -1131,31 +1318,111 @@ export default function App() {
           }}
           onOpenAdminPricing={() => {
             setAccountOpen(false);
-            setAdminPricingOpen(true);
+            setAdminPanelOpen(true);
           }}
           onClose={() => setAccountOpen(false)}
         />
       )}
 
-      {adminPricingOpen && (
-        <AdminPricingModal
-          isOpen={adminPricingOpen}
+      {adminPanelOpen && (
+        <AdminPanel
+          isOpen={adminPanelOpen}
+          googleUserEmail={googleUserEmail}
+          googleAccessToken={googleAccessToken}
+          scriptAdminSecret={scriptAdminSecret}
+          onGoogleSignIn={handleGoogleAdminSignIn}
+          onGoogleSignOut={handleGoogleAdminSignOut}
+          onSetScriptAdminSecret={setScriptAdminSecret}
+          sheetConfig={sheetConfig}
+          onUpdateSheetConfig={(patch) =>
+            setSheetConfig((prev) => ({ ...prev, ...patch }))
+          }
           packages={TOUR_PACKAGES}
           pricesById={pricesById}
-          mbobDetails={mbobDetails}
-          currency={currency}
-          onCurrencyChange={setCurrency}
-          onSavePrices={(nextPrices, nextMbob) => {
+          hiddenPackageIds={hiddenPackageIds}
+          agencySettings={agencySettings}
+          bookings={bookings}
+          inquiries={inquiries}
+          onApplySyncedData={(payload) => {
+            if (payload.title || payload.syncedAt) {
+              setSheetConfig((prev) => ({
+                ...prev,
+                spreadsheetTitle: payload.title ?? prev.spreadsheetTitle,
+                lastSyncedAt: payload.syncedAt ?? prev.lastSyncedAt,
+              }));
+            }
+            if (payload.bookings) setBookings(payload.bookings);
+            if (payload.inquiries) setInquiries(payload.inquiries);
+            if (payload.pricesById) setPricesById(payload.pricesById);
+            if (payload.hiddenPackageIds) setHiddenPackageIds(payload.hiddenPackageIds);
+            if (payload.settings) {
+              setMbobDetails(payload.settings.mbob);
+              setCurrency(payload.settings.currency);
+              setContactDetails({
+                email: payload.settings.contactEmail,
+                phone: payload.settings.contactPhone,
+              });
+            }
+          }}
+          onUpdateBookingLocal={(updated) => {
+            setBookings((prev) =>
+              prev.map((item) => (item.id === updated.id ? updated : item)),
+            );
+          }}
+          onDeleteBookingLocal={(bookingId) => {
+            setBookings((prev) => prev.filter((item) => item.id !== bookingId));
+          }}
+          onUpdateInquiryLocal={(updated) => {
+            setInquiries((prev) =>
+              prev.map((item) => (item.id === updated.id ? updated : item)),
+            );
+          }}
+          onDeleteInquiryLocal={(inquiryId) => {
+            setInquiries((prev) => prev.filter((item) => item.id !== inquiryId));
+          }}
+          onMarkAllSynced={(bookingIds, inquiryIds) => {
+            const bSet = new Set(bookingIds);
+            const iSet = new Set(inquiryIds);
+            setBookings((prev) =>
+              prev.map((item) => (bSet.has(item.id) ? { ...item, syncedToSheet: true } : item)),
+            );
+            setInquiries((prev) =>
+              prev.map((item) => (iSet.has(item.id) ? { ...item, syncedToSheet: true } : item)),
+            );
+          }}
+          onSaveCatalogLocal={(nextPrices, nextHidden, nextSettings) => {
             setPricesById(nextPrices);
-            setMbobDetails(nextMbob);
-            setToastMessage('Sample prices and mBOB details updated.');
+            setHiddenPackageIds(nextHidden);
+            setMbobDetails(nextSettings.mbob);
+            setCurrency(nextSettings.currency);
+            setContactDetails({
+              email: nextSettings.contactEmail,
+              phone: nextSettings.contactPhone,
+            });
           }}
-          onResetPrices={() => {
-            setPricesById(getDefaultPrices());
-            setMbobDetails(DEFAULT_MBOB_DETAILS);
-            setToastMessage('Prices and mBOB details restored to defaults.');
+          onResetCatalogDefaults={() => {
+            const defaults = {
+              pricesById: getDefaultPrices(),
+              hiddenPackageIds: [] as string[],
+              settings: {
+                mbob: { ...DEFAULT_MBOB_DETAILS },
+                currency: 'BTN' as Currency,
+                contactEmail: DEFAULT_CONTACT_EMAIL,
+                contactPhone: DEFAULT_CONTACT_PHONE,
+              },
+            };
+            setPricesById(defaults.pricesById);
+            setHiddenPackageIds(defaults.hiddenPackageIds);
+            setMbobDetails(defaults.settings.mbob);
+            setCurrency(defaults.settings.currency);
+            setContactDetails({
+              email: defaults.settings.contactEmail,
+              phone: defaults.settings.contactPhone,
+            });
+            return defaults;
           }}
-          onClose={() => setAdminPricingOpen(false)}
+          onNotify={(message) => setToastMessage(message)}
+          onClose={() => setAdminPanelOpen(false)}
         />
       )}
 

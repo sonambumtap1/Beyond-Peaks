@@ -5,6 +5,7 @@ import {
   formatPrice,
   generateReference,
 } from '../data/travelData';
+import { getDefaultPaymentStatus } from '../lib/sheetSchema';
 import type {
   AccommodationTier,
   Booking,
@@ -27,7 +28,7 @@ interface BookingModalProps {
   initialTravelers: number;
   currency: Currency;
   profile: TravelerProfile | null;
-  onSubmitBooking: (booking: Booking) => void;
+  onSubmitBooking: (booking: Booking) => Promise<boolean> | boolean | void;
   onViewMyTrips: () => void;
   onClose: () => void;
 }
@@ -90,7 +91,9 @@ export function BookingModal({
   const [phone, setPhone] = useState(profile?.phone ?? '');
   const [specialRequests, setSpecialRequests] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [confirmed, setConfirmed] = useState<Booking | null>(null);
+  const [syncedToSheet, setSyncedToSheet] = useState(false);
 
   if (!isOpen) return null;
 
@@ -104,8 +107,9 @@ export function BookingModal({
   const soloFeeBtn = soloSupplementApplies ? nights * 3400 : 0;
   const grandTotalBtn = totalPriceBtn + soloFeeBtn;
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
     const trimmedName = fullName.trim();
     const trimmedEmail = email.trim();
     const trimmedPhone = phone.trim();
@@ -134,6 +138,8 @@ export function BookingModal({
     }
 
     setError('');
+    const resolvedJournal =
+      paymentMethod === 'mBOB (Bank of Bhutan)' && trimmedJournal ? trimmedJournal : undefined;
     const newBooking: Booking = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       reference: generateReference('BP'),
@@ -148,8 +154,8 @@ export function BookingModal({
       visitorTier,
       accommodation,
       paymentMethod,
-      mbobJournalNo:
-        paymentMethod === 'mBOB (Bank of Bhutan)' && trimmedJournal ? trimmedJournal : undefined,
+      paymentStatus: getDefaultPaymentStatus({ paymentMethod, mbobJournalNo: resolvedJournal }),
+      mbobJournalNo: resolvedJournal,
       specialRequests: specialRequests.trim(),
       unitPriceBtn,
       totalPriceBtn: grandTotalBtn,
@@ -157,8 +163,14 @@ export function BookingModal({
       createdAt: new Date().toISOString(),
     };
 
-    onSubmitBooking(newBooking);
-    setConfirmed(newBooking);
+    setSubmitting(true);
+    try {
+      const synced = await onSubmitBooking(newBooking);
+      setSyncedToSheet(Boolean(synced));
+      setConfirmed({ ...newBooking, syncedToSheet: Boolean(synced) });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -168,7 +180,9 @@ export function BookingModal({
       title={confirmed ? 'Booking Request Received' : 'Book Your Bhutan Journey'}
       subtitle={
         confirmed
-          ? 'Your sample itinerary request has been saved in this browser.'
+          ? syncedToSheet
+            ? 'Your booking request has been saved to Travel Beyond Peaks and recorded in Google Sheets.'
+            : 'Your booking request has been saved on this browser. Once Google Sheets Apps Script is connected, new requests sync automatically.'
           : 'Reserve your preferred dates with our Samdrup Jongkhar travel desk. Pay only via Bank of Bhutan (mBOB) or Cash.'
       }
       maxWidthClass="max-w-2xl"
@@ -558,9 +572,10 @@ export function BookingModal({
             </button>
             <button
               type="submit"
-              className="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 transition-colors"
+              disabled={submitting}
+              className="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-forest-green/90 disabled:opacity-60 transition-colors"
             >
-              Submit Booking Request
+              {submitting ? 'Submitting...' : 'Submit Booking Request'}
             </button>
           </div>
         </form>

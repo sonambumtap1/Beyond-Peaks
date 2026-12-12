@@ -137,9 +137,9 @@ export function AccountModal({
             className="inline-flex items-center gap-1 font-label text-label-sm text-secondary hover:text-primary transition-colors whitespace-nowrap"
           >
             <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-              edit_note
+              admin_panel_settings
             </span>
-            <span>Admin Pricing</span>
+            <span>Admin Panel</span>
           </button>
         </div>
 
@@ -177,7 +177,11 @@ export function AccountModal({
                       className={`font-label text-label-sm px-2.5 py-1 rounded ${
                         booking.status === 'Cancelled'
                           ? 'bg-surface-container-high text-on-surface-variant'
-                          : 'bg-tertiary-container text-on-tertiary-container'
+                          : booking.status === 'Confirmed'
+                            ? 'bg-primary-container text-on-primary-container'
+                            : booking.status === 'Completed'
+                              ? 'bg-secondary-container text-on-secondary-container'
+                              : 'bg-tertiary-container text-on-tertiary-container'
                       }`}
                     >
                       {booking.status}

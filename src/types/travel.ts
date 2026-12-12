@@ -115,6 +115,35 @@ export interface MbobDetails {
   branch: string;
 }
 
+export type BookingStatus =
+  | 'Pending Confirmation'
+  | 'Confirmed'
+  | 'Completed'
+  | 'Cancelled';
+
+export type PaymentStatus =
+  | 'Unpaid'
+  | 'mBOB Submitted'
+  | 'Verified Paid'
+  | 'Cash Pending'
+  | 'Refunded';
+
+export type InquiryStatus = 'New' | 'Contacted' | 'Quoted' | 'Booked' | 'Archived';
+
+export interface AgencySettings {
+  mbob: MbobDetails;
+  currency: Currency;
+  contactEmail: string;
+  contactPhone: string;
+}
+
+export interface SheetConnectionConfig {
+  spreadsheetId: string;
+  spreadsheetTitle: string;
+  scriptUrl: string;
+  lastSyncedAt: string | null;
+}
+
 export interface Booking {
   id: string;
   reference: string;
@@ -129,12 +158,15 @@ export interface Booking {
   visitorTier: VisitorTier;
   accommodation: AccommodationTier;
   paymentMethod: PaymentMethod;
+  paymentStatus?: PaymentStatus;
   mbobJournalNo?: string;
   specialRequests: string;
+  adminNotes?: string;
   unitPriceBtn: number;
   totalPriceBtn: number;
-  status: 'Pending Confirmation' | 'Cancelled';
+  status: BookingStatus;
   createdAt: string;
+  syncedToSheet?: boolean;
 }
 
 export interface Inquiry {
@@ -149,7 +181,10 @@ export interface Inquiry {
   destinations: string[];
   experiences: string[];
   notes: string;
+  status?: InquiryStatus;
+  adminNotes?: string;
   createdAt: string;
+  syncedToSheet?: boolean;
 }
 
 export interface TravelerProfile {
