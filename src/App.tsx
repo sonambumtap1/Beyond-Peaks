@@ -327,7 +327,7 @@ export default function App() {
 
                 <p className="font-body text-body-lg text-white/90 text-pretty max-w-prose">
                   Explore the breathtaking landscapes, rich culture, and unforgettable experiences
-                  of the Kingdom of Bhutan with Beyond Peaks.
+                  of the Kingdom of Bhutan with Travel Beyond Peaks.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
@@ -687,12 +687,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* E. Why Travel With Beyond Peaks? */}
+        {/* E. Why Travel With Travel Beyond Peaks? */}
         <section id="why-beyond-peaks" className="py-section bg-surface">
           <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
             <div className="flex flex-col gap-gutter-sm max-w-2xl">
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
-                Why Travel With Beyond Peaks?
+                Why Choose Travel Beyond Peaks?
               </h2>
               <p className="font-body text-body-lg text-on-surface-variant text-pretty">
                 Rooted in Samdrup Jongkhar, we craft journeys built on local knowledge, personal
@@ -776,7 +776,7 @@ export default function App() {
                   Traveler Stories
                 </h2>
                 <p className="font-body text-body-lg text-on-surface-variant text-pretty">
-                  Reflections from guests who explored Bhutan with Beyond Peaks.
+                  Reflections from guests who explored Bhutan with Travel Beyond Peaks.
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm self-start md:self-auto whitespace-nowrap">
@@ -862,7 +862,7 @@ export default function App() {
                 <BrandLogo variant="footer" />
                 <div>
                   <span className="font-headline text-title-lg text-white block leading-none">
-                    Beyond Peaks
+                    Travel Beyond Peaks
                   </span>
                   <span className="font-label text-label-sm text-warm-gold">
                     Discover Bhutan. Experience Beyond.
@@ -949,7 +949,7 @@ export default function App() {
                   >
                     mail
                   </span>
-                  <span>hello@beyondpeaks.bt (Placeholder)</span>
+                  <span>hello@travelbeyondpeaks.bt (Placeholder)</span>
                 </li>
                 <li className="flex items-center gap-gutter-xs">
                   <span
@@ -984,7 +984,7 @@ export default function App() {
           </div>
 
           <div className="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-label text-label-sm text-white/70">
-            <span>© 2026 Beyond Peaks, Samdrup Jongkhar, Bhutan. All rights reserved.</span>
+            <span>© 2026 Travel Beyond Peaks, Samdrup Jongkhar, Bhutan. All rights reserved.</span>
             <div className="flex flex-wrap items-center gap-gutter-md">
               <button
                 type="button"

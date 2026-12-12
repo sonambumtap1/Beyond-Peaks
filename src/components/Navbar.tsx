@@ -41,12 +41,12 @@ export function Navbar({
         <a
           href="#top"
           className="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
-          aria-label="Beyond Peaks Home"
+          aria-label="Travel Beyond Peaks Home"
         >
           <BrandLogo variant="header" />
           <div className="flex flex-col">
             <span className="font-headline text-title-lg text-primary leading-none whitespace-nowrap">
-              Beyond Peaks
+              Travel Beyond Peaks
             </span>
             <span className="font-label text-label-sm text-on-surface-variant whitespace-nowrap">
               Samdrup Jongkhar, Bhutan
@@ -55,7 +55,7 @@ export function Navbar({
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-gutter-lg" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

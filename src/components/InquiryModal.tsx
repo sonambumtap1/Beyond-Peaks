@@ -115,7 +115,7 @@ export function InquiryModal({
               <span className="tabular-nums">{submitted.preferredDate}</span>.
             </p>
             <p className="font-label text-label-sm text-on-surface-variant">
-              Saved locally in this preview. Placeholder agency email: hello@beyondpeaks.bt
+              Saved locally in this preview. Placeholder agency email: hello@travelbeyondpeaks.bt
             </p>
           </div>
           <div className="flex justify-end">

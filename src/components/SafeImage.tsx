@@ -28,7 +28,7 @@ export function SafeImage({
 }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
 
-  if (failed) {
+  if (failed || !src) {
     if (variant === 'avatar') {
       return (
         <div

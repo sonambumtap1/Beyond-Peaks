@@ -493,7 +493,7 @@ export function BookingModal({
               </div>
             ) : (
               <p className="rounded-md bg-surface-container px-gutter-md py-3 font-body text-body-md text-on-surface-variant mt-1">
-                Pay directly in cash (Bhutanese Ngultrum, Nu.) at our Samdrup Jongkhar desk or to your Beyond Peaks guide upon arrival.
+                Pay directly in cash (Bhutanese Ngultrum, Nu.) at our Samdrup Jongkhar desk or to your Travel Beyond Peaks guide upon arrival.
               </p>
             )}
           </fieldset>

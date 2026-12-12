@@ -1,3 +1,9 @@
+import heroBhutanImg from '../assets/images/hero_bhutan_himalayas_1797039403763.jpg';
+import easternGatewayImg from '../assets/images/bhutan_eastern_gateway_1797039404439.jpg';
+import mountainPassImg from '../assets/images/bhutan_mountain_pass_1797039404879.jpg';
+import dzongFortressImg from '../assets/images/bhutan_dzong_fortress_1797039405363.jpg';
+import himalayanTrekImg from '../assets/images/bhutan_himalayan_trek_1797039406473.jpg';
+import paroTaktsangImg from '../assets/images/bhutan_paro_taktsang_1797039406470.jpg';
 import type {
   AccommodationTier,
   Currency,
@@ -14,22 +20,16 @@ import type {
 export const BTN_PER_USD = 84;
 
 export const HERO_IMAGE = {
-  src: 'https://lh3.googleusercontent.com/aida/ALJJyrD5-CMIPfB1vOMCpY73rN2J8QFEwVyei1sMBubCBRVuhiOzukIkDgykAhIB4lDMBvbk8ju2DW_d8Km0bndoiOjx59NU999lWd8HRXIiRczKgLRSvC25TPG6j0DfobifXvwYvXJrgRtpjDhLI6EjAeZR9ZU_PF3_QgXfNFKhn8IhFM910btA_Nu-5rwW4C-CzKYMWj4j7fmNpMx1XuC7SRTlLAV5Htw5aYlX1cByfZp30AEZk2Tl3dIP9WdZYPf1LQ',
+  src: heroBhutanImg,
   alt: 'Himalayan peaks and forested valley with a traditional Bhutanese monastery at golden hour',
 };
 
-const IMG_SAMDRUP =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCflWl3-USiWalWfZYuf0yX2uRP6D9RIlbi7aqDnSh9x0qGrN-nBcZ1h1Cy4xjUKqQjTCyBPYhB7ni3NvgvK3qm3lmJUeRxACrR1lmePty3NldTiv0fciuyxmYrVwziDN4r6HKsg7Sdiy5RO0dvh4Am1dK0R-wuQW6zrkGEzBOCii8w1ZUJNpT1INU40eTa11IhwDGNrwBqI0ruWjmoRRuaQGqCYM-EE1xaChQCvNMveaDcJHa760hKFDkz77ii';
-const IMG_EASTERN_ADVENTURE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAN1TCbl-YQO1IoQtsS-WDBJfCK7nLv9ZuaOw_FVygwNP3S37u-veVeig_gc2Mb-eUrZgmh1sU-ZgxFdb7oJXgjvO8Vs8eRP_GjCQCb815F_Pc0P0wnxdHNyqq804McZoiSKuyBaaBUtlqDCiYfPf7Ps5QaglGfZq2iwK1IQLsrUE61E85AKr11yX4Np-uOqujDXrH8_w46ZTdVzzW16C6e-45vCfpgu9iHBbFZqMkyJ4R2CVNlrIHfUrfvgs0nyQ';
-const IMG_HERITAGE_CULTURE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBU26ob9Sda619qHD1e677CuQ4Q6ZxC2LsZzaqN395lEK_z33msT5cWp7uO5QVH8NXBrMZKiswjnuNITQteVbXoBe9eWTUZ5Pp2eIReCAD1c0QlVID8-bezSNTpX-TTBO-u-ulXmO0WCEqzC9xvMvw5yKnn5Te_zLHk377P73Um3WL_xP0SoMAXq2Z4zpKXnG2d6f2hc4pC-1-Fmr2ObIbDeQJcdrQ8E9ku8JyGIRh2oL-aKiUIud2tRjRwGd8';
-const IMG_HIMALAYAN_TREK =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDvbG4EjZnYiYL5r5VMDtv7MAFKaZX-QW4ZIrrbEH4Wk90WCOjXnXASWGV9hlBeNpsmI4BSJSchDh3AmA4yr4e1hCNrOwLEMOU8LRTZfk_2zen-im6_zQtoCQk8gsbDplsS9I-zmxXLdFR5JW8miENt0g8474YMcDtEaI2ws-pE1L4quPEZnpfEzvv_57HH0ItSYwaeS0pVVf3T4gLK4WyXqoNkYZM98Kno53D8oy5LR1DnxS9H_wxqm5knaw';
-const IMG_THIMPHU_PARO =
-  'https://lh3.googleusercontent.com/aida/ALJJyrCtCRN0SgLqkWMuU9n9w8_49z_JEDg-mya_m9vWg7FqM5KL_w49DEIfPP0OCYhAI-GbVnCVK2_BICb3ulywDXGZSUf5aJXOAEsNhmWzQafDq4dRgzvH6cdbfAcpeC8q49DCSqnW4vzq2WekKCcTu8L54qagtUmRF9iXNAKKJVijaoszSNw_L2zVgDalBpICXP6-pOL10OFFrcYgwiThM_Fbts-v_72595I5rpCUwRwz0svVsFjAAegb0w';
-const IMG_HIDDEN_GEMS =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAbWogEHBQ11cBmMzyqvCe-c0CahLQUo16FtfAOA9YhjZ2FYPYQgdNY_nn2dOj4KRDUZ3L3Y_Oi8r6RkFz8auJ7ijVsHRGuH-xM2k6QjRJB1upB7GNpM5kPi4B3oVt8x9yGS4uMp8Rpy7U8c4vn3u0lFlfCsGfPv6NJ3q8-h-cK6efLvhAmxG52wn6dT5BVr8Ip3Lf7keSfvLoSv7kDMi7kG6pl8FWM-8d3ynABRN11Fgh3GovLzkNtXw';
+const IMG_SAMDRUP = easternGatewayImg;
+const IMG_EASTERN_ADVENTURE = mountainPassImg;
+const IMG_HERITAGE_CULTURE = dzongFortressImg;
+const IMG_HIMALAYAN_TREK = himalayanTrekImg;
+const IMG_THIMPHU_PARO = paroTaktsangImg;
+const IMG_HIDDEN_GEMS = heroBhutanImg;
 
 export const TOUR_PACKAGES: TourPackage[] = [
   {
@@ -80,7 +80,7 @@ export const TOUR_PACKAGES: TourPackage[] = [
         location: 'Samdrup Jongkhar',
         elevation: '175 m',
         description:
-          'Meet your Beyond Peaks host at the Samdrup Jongkhar gate for immigration and route formalities. After lunch, visit Zangto Pelri Lhakhang and stroll through the evening farmers market filled with red rice, wild ferns, and betel nut.',
+          'Meet your Travel Beyond Peaks host at the Samdrup Jongkhar gate for immigration and route formalities. After lunch, visit Zangto Pelri Lhakhang and stroll through the evening farmers market filled with red rice, wild ferns, and betel nut.',
         meals: 'Lunch, Welcome Dinner',
       },
       {
@@ -623,9 +623,8 @@ export const DESTINATIONS: Destination[] = [
     elevation: '1,150 m',
     bestTime: 'March – May, Sept – Nov',
     travelFromGateway: '180 km · ~5.5 hrs north',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCanXWRQ4xrvzObRpf7D8wzFBkMGJW968Bx-gWTZ6-LDHF4TyxaRLXYNO_gi_J8LY5uXf89Kzp0VP3Jnlp3W3utFM2qz5YmwZpnyE_5D2AmObeWETJL57u9_EG9trMuEtMxfVDW0TZq4vaej6WCZsJPdKxwD0jM04qy4U6v-HXVYVB_Z7sEfmmQ-bmIxjq8Xbx3qi8S5qzt9DjqmNbuKguliFnXz1QgdmkA984f6EcK4PziO7oGSDk84g',
-    imageAlt: 'Trashigang Dzong',
+    image: IMG_EASTERN_ADVENTURE,
+    imageAlt: 'Mountain pass leading to Trashigang in Eastern Bhutan',
     highlights: ['Trashigang Dzong', 'Rangjung Monastery', 'Radhi Rice Terraces', 'Merak & Sakteng Access'],
     localNote: 'November brings the colorful Trashigang Tsechu, gathering highland nomads in vivid red woolen garments.',
   },
@@ -640,9 +639,8 @@ export const DESTINATIONS: Destination[] = [
     elevation: '1,600 m',
     bestTime: 'March – May, Oct – Dec',
     travelFromGateway: '268 km · ~8 hrs (via Trashigang)',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDrvcZM_O7LTyeI1d1dK5O0TO9ITbQGasFU-Syls8RvOSD0S7GOmQTqbXsovhhk4BQfDQSYkw7Zi8C1LL-FVMrKacXMcMauBx4WxzFI3ffk2CcvdwP6T5_VdwJwzakCPwWA_4RlI37IsH6bPlbGCD904GUHRzE3cMq7bqRxckARVQ5C7RftKktUGWkzoFcGYXQjr_B6jwJtnguWVRhxRhU1_VYR6CbkihQLiKZenVzqwco8DkQ',
-    imageAlt: 'Mongar forested mountains',
+    image: IMG_HIMALAYAN_TREK,
+    imageAlt: 'Mongar rhododendron ridges and forested mountains',
     highlights: ['Mongar Dzong', 'Kori La Pass', 'Zhongar Dzong Ruins', 'Thrumshing La National Park'],
     localNote: 'Look out for crisp hillside air scented with wild lemongrass harvested by local community cooperatives.',
   },
@@ -657,9 +655,8 @@ export const DESTINATIONS: Destination[] = [
     elevation: '1,750 m',
     bestTime: 'October – March',
     travelFromGateway: '234 km · ~7 hrs north',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBflhaiL7W9iZXiY4JH3QL-7Gf6YWIbLOJsHhrjFw0JF_w0UoFS62MHyqYcm4pGWZQz2ImnB_4oRiHk_gMLJJB_-RRJXFCNSDxpXVjMTCtwNFv9URJBCaZG-uvZTgRvcWrzwzwFY_M96ikaLPlguaKxXLT2qDjTFVHkIYeAWnKGQQDIAVyHzpd1RNw2vrVAJuT9rSWCmHe5UXbgYcMprK9Y-udyUZPdEu8nacQuvoq_9h-cIlNr55TcEEXAIQ',
-    imageAlt: 'Trashiyangtse Chorten Kora',
+    image: IMG_HIDDEN_GEMS,
+    imageAlt: 'Misty hillside monastery above Trashiyangtse valley',
     highlights: ['Chorten Kora Stupa', 'Bomdeling Crane Valley', 'Zorig Chusum Craft School', 'Gomphu Kora Shrine'],
     localNote: 'Pair your stay with a visit to a family workshop turning lacquered wooden tea cups known as phobs.',
   },
@@ -674,8 +671,7 @@ export const DESTINATIONS: Destination[] = [
     elevation: '2,580 m – 3,100 m',
     bestTime: 'April – June, Sept – Nov',
     travelFromGateway: 'Connected via Mongar & Thrumshing La',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBieflj70MmxlzEcfJP9PLNTt_pdTMXpddeMxJXgVLBLweuE_RuRh29FG6WD_4k77jqDOYoNI1gvPGwTbwMu4UUcxXyVBAANLd4lN7B1vgB8gsSA24nqVHbydavLVSrhd7NbJvGkarpQR8MT2PI-ut5naxdsubmWZYlxJMvtO7yvrNKzxx2F5zLfo27aI96KoUgIbVrttI9rVJR3RiUfie0dw26PsMI7QBrP8qsiCiu18R8DevdUQ',
+    image: IMG_HIDDEN_GEMS,
     imageAlt: 'Bumthang Valley',
     highlights: ['Jambay & Kurjey Lhakhang', 'Mebar Tsho (Burning Lake)', 'Tamshing Monastery', 'Ura Stone Village'],
     localNote: 'Don’t miss khule (buckwheat pancakes) paired with wildflower honey and spicy local chili paste.',
@@ -691,8 +687,8 @@ export const DESTINATIONS: Destination[] = [
     elevation: '2,320 m',
     bestTime: 'Year-round',
     travelFromGateway: '1 hr from Paro · East-West Circuit',
-    image: IMG_HERITAGE_CULTURE,
-    imageAlt: 'Thimphu cultural architecture',
+    image: IMG_SAMDRUP,
+    imageAlt: 'Thimphu traditional Bhutanese painted gateway architecture',
     highlights: ['Tashichho Dzong', 'Buddha Dordenma', 'National Memorial Chorten', 'Authentic Crafts Bazaar'],
     localNote: 'Visit the Centenary Farmers Market between Friday and Sunday for heirloom mountain produce.',
   },
@@ -723,8 +719,7 @@ export const DESTINATIONS: Destination[] = [
     elevation: '1,200 m',
     bestTime: 'February – May, Sept – Dec',
     travelFromGateway: '2.5 hrs east of Thimphu via Dochula Pass',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDfEqE0p7Cq61uOq5u5vCzcvBECyv7MCXHzUEszrkm5IzRrerPnGHIE0z64090PNO88km-dCeeJGf-mXlB5aSqWS8qbhTbokHYPSXW1xWsvmlTjPdQcv_rIGud_qGwkmPCM4OVq8ephl9Tf5r_KK8zBNp8ssF3KDvyoT5IvuHiXbfgFfGh0p6tyWw0gqCKvywxiWLBY503NfAwNuQpAXn3fJWZepRAxKzqcaXIlaudQuH8vPnYG',
+    image: IMG_HERITAGE_CULTURE,
     imageAlt: 'Punakha Dzong',
     highlights: ['Punakha Dzong', 'Pho Chhu Suspension Bridge', 'Chimi Lhakhang Walk', 'Khamsum Yulley Chorten'],
     localNote: 'Late April drapes the fortress courtyards in lavender blooms from mature jacaranda trees.',
@@ -937,8 +932,7 @@ export const TESTIMONIALS: Testimonial[] = [
     rating: 5,
     quote:
       '"Starting our trip in Samdrup Jongkhar gave us a side of Bhutan few tourists ever see. Our guide Karma made every monastery visit deeply personal."',
-    avatar:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAdsbroSdEu55ziVTNzXu3XM7Hctj2zgFWehbzVxgnKw3lC5jW_lnvzPoKjv9K9qpU7AeE6ToHvDukZnb8XRp_lZBrtBEGlDlGquUYyTeyi5iyt_pHRsusYPDnAYIY-dopmM2Z82KmXUsudB3t6vmOt5nrpKCnyjTjJF-tmMVeGIIFtN5QJPBfaHjZybSdClMJD7FgWa1W7Cy6uCHq3Im-cTjO3tQJCzpazUsBL96xbHio8Jtv8',
+    avatar: '',
     packageTitle: 'Samdrup Jongkhar Cultural Discovery',
   },
   {
@@ -947,9 +941,8 @@ export const TESTIMONIALS: Testimonial[] = [
     origin: 'Japan · Sample Review',
     rating: 5,
     quote:
-      '"Every sunrise spot in Bumthang and Trashigang was timed to perfection. Beyond Peaks handled our permits and mountain drives effortlessly."',
-    avatar:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAkOgS8je3beLXXVLEkTe5iK-egsQKsNpsMPS9kX8a1vsxldCqt2sXYpjrof8JwqCkgYTPD_-Q0kZzz2etjiMZ49SWi6OvFG5xmWX5I1xRFgZffgWQvIPOQxC0Q2k8lel2uQMzCR_sGh1-_60dF7KlO9xoh1BygyFX2Sn5zHhI6c3OwJVwFGQjggAlEv64WL97JP68PQ8o_yfJ3D6WXyj8u0eDy-7CzVeY9Drz_e9-zB5Cv_f8',
+      '"Every sunrise spot in Bumthang and Trashigang was timed to perfection. Travel Beyond Peaks handled our permits and mountain drives effortlessly."',
+    avatar: '',
     packageTitle: 'Bhutan Heritage & Culture Tour',
   },
   {
@@ -959,8 +952,7 @@ export const TESTIMONIALS: Testimonial[] = [
     rating: 5,
     quote:
       '"Traveling with my parents was comfortable and stress-free. The team arranged warm boutique stays and authentic home-cooked Bhutanese meals."',
-    avatar:
-      'https://lh3.googleusercontent.com/aida/ALJJyrB15SXn4orSH8vpH8nTwENt7h3H0L9RYfhIB4y_i16-wQXFG6BgZBVbI2p9zHWWnIW1eYXzXWjVes60cxRXKS3DnuOgp8Z8s3xs1yMUrHj0DD5k5ocm1gxRUoHr5gvDzMzrgPvNy2xgH9FZ4gy82pIgy4rI8YTHG596_h1yGMwU48pPPMxzIUc3BO3JWL4KpkfGFnnaQlzwcW5zlMnYCFo2FUy2cdkhH-gSkMfamjaoAxCw54jK',
+    avatar: '',
     packageTitle: 'Thimphu and Paro Highlights',
   },
 ];
@@ -996,7 +988,7 @@ export const ACCOMMODATION_SUPPLEMENTS_BTN: Record<AccommodationTier, { perNight
 };
 
 export const DEFAULT_MBOB_DETAILS: MbobDetails = {
-  accountName: 'Beyond Peaks Tour & Travel (Placeholder)',
+  accountName: 'Travel Beyond Peaks Tour & Travel (Placeholder)',
   accountNumber: 'Set in Admin Pricing',
   branch: 'Samdrup Jongkhar Branch, Bank of Bhutan',
 };
@@ -1015,7 +1007,7 @@ export const POLICY_CONTENT: Record<
         body: 'The closest major airport to Samdrup Jongkhar is Lokpriya Gopinath Bordoloi International Airport (GAU) in Guwahati, Assam—approximately a 3-hour private drive from the Bhutanese gate. Our team assists with cross-border pickup, route permits, and smooth immigration clearance.',
       },
       {
-        heading: 'Are visa and Sustainable Development Fee (SDF) handled by Beyond Peaks?',
+        heading: 'Are visa and Sustainable Development Fee (SDF) handled by Travel Beyond Peaks?',
         body: 'Yes. Once your itinerary is confirmed, we guide you through passport verification, visa or regional entry permits, and the applicable Kingdom of Bhutan Sustainable Development Fee (SDF) before departure so every checkpoint runs effortlessly.',
       },
       {
@@ -1047,7 +1039,7 @@ export const POLICY_CONTENT: Record<
       },
       {
         heading: 'Responsible Handling',
-        body: 'Beyond Peaks never sells traveler information to third parties. For confirmed departures handled with our Samdrup Jongkhar desk, required details are submitted solely to relevant Bhutanese hospitality partners and official immigration authorities.',
+        body: 'Travel Beyond Peaks never sells traveler information to third parties. For confirmed departures handled with our Samdrup Jongkhar desk, required details are submitted solely to relevant Bhutanese hospitality partners and official immigration authorities.',
       },
     ],
   },
@@ -1062,7 +1054,7 @@ export const POLICY_CONTENT: Record<
       },
       {
         heading: 'Booking Confirmation & Payment',
-        body: 'Submitting a reservation request records your preferred package, dates, and payment choice (Bank of Bhutan mBOB transfer or Cash) as Pending Confirmation. Online card payments are not used; a Beyond Peaks coordinator verifies availability and confirms final settlement via mBOB or in-person cash before initiating permits.',
+        body: 'Submitting a reservation request records your preferred package, dates, and payment choice (Bank of Bhutan mBOB transfer or Cash) as Pending Confirmation. Online card payments are not used; a Travel Beyond Peaks coordinator verifies availability and confirms final settlement via mBOB or in-person cash before initiating permits.',
       },
       {
         heading: 'Mountain Weather & Route Flexibility',
